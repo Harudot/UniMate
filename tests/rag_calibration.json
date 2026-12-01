@@ -1,0 +1,10 @@
+[
+  {"id":"n01","language":"python","question":"Explain asyncio TaskGroup cancellation and exception groups."},
+  {"id":"n02","language":"python","question":"How does the descriptor protocol implement data descriptors?"},
+  {"id":"n03","language":"python","question":"Explain multiprocessing shared memory synchronization."},
+  {"id":"n04","language":"python","question":"How does structural pattern matching bind capture patterns?"},
+  {"id":"n05","language":"java","question":"Explain virtual thread pinning in the JVM."},
+  {"id":"n06","language":"java","question":"How does the Java module system resolve transitive modules?"},
+  {"id":"n07","language":"java","question":"Explain CompletableFuture exception composition."},
+  {"id":"n08","language":"java","question":"How do sealed classes restrict permitted subclasses?"}
+]

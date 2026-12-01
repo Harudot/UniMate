@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local configuration and IDE state
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.docker-security/
+
+# Student/runtime data and database backups
+.unimate*/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.backup
+
+# Generated logs and future scan exports belong in archive/evaluations
+*.log
+scout-security-*
+*.tar

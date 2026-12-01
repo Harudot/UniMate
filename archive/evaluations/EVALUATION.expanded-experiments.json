@@ -1,0 +1,463 @@
+{
+  "methods": [
+    "hybrid",
+    "dense",
+    "bm25",
+    "rrf"
+  ],
+  "selection_split": "tuning only",
+  "tuning": {
+    "hybrid": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 1,
+      "comparison_count": 1
+    },
+    "dense": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 1,
+      "comparison_count": 1
+    },
+    "bm25": {
+      "metrics": {
+        "hit@1": 0.8888888888888888,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9444444444444444
+      },
+      "comparison_all_at_5": 0,
+      "comparison_count": 1
+    },
+    "rrf": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 1,
+      "comparison_count": 1
+    }
+  },
+  "calibration_raw": {
+    "hybrid": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 0,
+      "comparison_count": 0
+    },
+    "dense": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 0,
+      "comparison_count": 0
+    },
+    "bm25": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 0,
+      "comparison_count": 0
+    },
+    "rrf": {
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "comparison_all_at_5": 0,
+      "comparison_count": 0
+    }
+  },
+  "selected_method": "hybrid",
+  "thresholds": {
+    "python": {
+      "threshold": 0.590853348340388,
+      "tp": 3,
+      "fn": 0,
+      "tn": 3,
+      "fp": 0,
+      "positive_min": 0.6820217875983932,
+      "negative_max": 0.4996849090823829
+    },
+    "java": {
+      "threshold": 0.6302285714172178,
+      "tp": 3,
+      "fn": 0,
+      "tn": 3,
+      "fp": 0,
+      "positive_min": 0.7325633392301714,
+      "negative_max": 0.5278938036042642
+    }
+  },
+  "tuning_latency_ms": {
+    "median": 392.76679999602493,
+    "p95": 860.5921999842394
+  },
+  "tuning_scores": [
+    {
+      "id": "et01",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.820259290718737,
+        "dense": 0.7402592907187371,
+        "bm25": 20.10791965276887,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et02",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.790036785507311,
+        "dense": 0.766036785507311,
+        "bm25": 7.904553367561546,
+        "rrf": 0.03225806451612903
+      }
+    },
+    {
+      "id": "et03",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7095975390742688,
+        "dense": 0.6195975390742688,
+        "bm25": 17.819811067989075,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et04",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7313864572894874,
+        "dense": 0.6953864572894873,
+        "bm25": 12.265068525199391,
+        "rrf": 0.032018442622950824
+      }
+    },
+    {
+      "id": "et05",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.916695405949902,
+        "dense": 0.811695405949902,
+        "bm25": 25.485802813403787,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et06",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.793639516716097,
+        "dense": 0.7269728500494304,
+        "bm25": 10.451858237276536,
+        "rrf": 0.032266458495966696
+      }
+    },
+    {
+      "id": "et07",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7672924429200474,
+        "dense": 0.7072924429200473,
+        "bm25": 9.961527833061998,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et08",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8485020250061079,
+        "dense": 0.7799305964346794,
+        "bm25": 10.947462730609823,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et09",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8179712299035728,
+        "dense": 0.7665426584750015,
+        "bm25": 7.885615942835667,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "et10",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8210963701042295,
+        "dense": 0.7610963701042295,
+        "bm25": 15.291614017329534,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et11",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.6749371304011731,
+        "dense": 0.626937130401173,
+        "bm25": 14.541004512509957,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "et12",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8153918913549422,
+        "dense": 0.7433918913549422,
+        "bm25": 19.1360529655761,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et13",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.6302845544278217,
+        "dense": 0.5891430574934701,
+        "bm25": 17.958841833999486,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "et14",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7844148510236533,
+        "dense": 0.7444148510236532,
+        "bm25": 12.742607134189747,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "et15",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7794117404990314,
+        "dense": 0.7344117404990314,
+        "bm25": 8.40535834435158,
+        "rrf": 0.032266458495966696
+      }
+    },
+    {
+      "id": "et16",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8087118290273886,
+        "dense": 0.7420451623607219,
+        "bm25": 21.388918812482153,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "et17",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.644174313443955,
+        "dense": 0.5777489243923183,
+        "bm25": 15.553586897047726,
+        "rrf": 0.032266458495966696
+      }
+    },
+    {
+      "id": "et18",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.5250764210694417,
+        "dense": 0.5010764210694417,
+        "bm25": 6.829501302270243,
+        "rrf": 0.03036576949620428
+      }
+    },
+    {
+      "id": "et18",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.6451514701214167,
+        "dense": 0.5851514701214167,
+        "bm25": 10.729761853829503,
+        "rrf": 0.03278688524590164
+      }
+    }
+  ],
+  "calibration_scores": [
+    {
+      "id": "ec01",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.8096688676619831,
+        "dense": 0.7376688676619831,
+        "bm25": 15.892279786929432,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "ec02",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.6820217875983932,
+        "dense": 0.6520217875983931,
+        "bm25": 9.83483545667658,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec03",
+      "language": "python",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7694700930327032,
+        "dense": 0.7258337293963396,
+        "bm25": 11.817677842489411,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "ec04",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7563772492204731,
+        "dense": 0.6706629635061874,
+        "bm25": 12.248251350088989,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec05",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7325633392301714,
+        "dense": 0.6725633392301714,
+        "bm25": 13.218983221627955,
+        "rrf": 0.03177805800756621
+      }
+    },
+    {
+      "id": "ec06",
+      "language": "java",
+      "relevant": true,
+      "scores": {
+        "hybrid": 0.7653440351360274,
+        "dense": 0.7107985805905729,
+        "bm25": 22.739080255599337,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec07",
+      "language": "python",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.4996849090823829,
+        "dense": 0.48254205193952576,
+        "bm25": 4.974032899295129,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec08",
+      "language": "python",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.4407533954774191,
+        "dense": 0.4140867288107524,
+        "bm25": 7.352735413731541,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec09",
+      "language": "python",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.3747395394992533,
+        "dense": 0.35013295963009095,
+        "bm25": 9.766813140086004,
+        "rrf": 0.03252247488101534
+      }
+    },
+    {
+      "id": "ec10",
+      "language": "java",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.5278938036042642,
+        "dense": 0.5078938036042642,
+        "bm25": 7.385863260158505,
+        "rrf": 0.03278688524590164
+      }
+    },
+    {
+      "id": "ec11",
+      "language": "java",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.32805954335773174,
+        "dense": 0.32805954335773174,
+        "bm25": 5.489104601907683,
+        "rrf": 0.026779422128259338
+      }
+    },
+    {
+      "id": "ec12",
+      "language": "java",
+      "relevant": false,
+      "scores": {
+        "hybrid": 0.3444537953771231,
+        "dense": 0.31778712871045645,
+        "bm25": 5.508585927846519,
+        "rrf": 0.032266458495966696
+      }
+    }
+  ]
+}

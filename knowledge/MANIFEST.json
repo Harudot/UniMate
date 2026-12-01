@@ -1,0 +1,445 @@
+{
+  "total_documents": 23,
+  "documents": [
+    {
+      "file": "java/primitive_types_and_casting.md",
+      "name": "primitive_types_and_casting",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "02 \u2014 Data Types and Operators",
+      "difficulty": "Beginner",
+      "topic": "Java Primitive Types and Type Casting",
+      "covers": [
+        "Primitive types",
+        "Type casting"
+      ],
+      "sources": [
+        "https://dev.java/learn/language-basics/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/strings_and_stringbuilder.md",
+      "name": "strings_and_stringbuilder",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "02 \u2014 Data Types and Operators",
+      "difficulty": "Beginner",
+      "topic": "Java Strings and StringBuilder",
+      "covers": [
+        "Strings",
+        "StringBuilder"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html",
+        "https://dev.java/learn/strings/"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/switch_expressions.md",
+      "name": "switch_expressions",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "03 \u2014 Control Flow",
+      "difficulty": "Intermediate",
+      "topic": "Java Switch Statements and Switch Expressions",
+      "covers": [
+        "Switch",
+        "Switch expressions"
+      ],
+      "sources": [
+        "https://dev.java/learn/switch-expressions/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.28",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/method_overloading_and_pass_by_value.md",
+      "name": "method_overloading_and_pass_by_value",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "04 \u2014 Methods",
+      "difficulty": "Beginner",
+      "topic": "Java Method Overloading and Pass-by-Value",
+      "covers": [
+        "Method overloading",
+        "Pass-by-value semantics",
+        "Static methods",
+        "Variable arguments"
+      ],
+      "sources": [
+        "https://dev.java/learn/methods/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/interfaces.md",
+      "name": "interfaces",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "05 \u2014 Object-Oriented Programming",
+      "difficulty": "Intermediate",
+      "topic": "Java Interfaces and Default Methods",
+      "covers": [
+        "Interfaces",
+        "Default interface methods"
+      ],
+      "sources": [
+        "https://dev.java/learn/interfaces/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/records.md",
+      "name": "records",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "05 \u2014 Object-Oriented Programming",
+      "difficulty": "Intermediate",
+      "topic": "Java Records",
+      "covers": [
+        "Records"
+      ],
+      "sources": [
+        "https://dev.java/learn/records/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/equals_and_hashcode.md",
+      "name": "equals_and_hashcode",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "05 \u2014 Object-Oriented Programming",
+      "difficulty": "Intermediate",
+      "topic": "Java equals() and hashCode() Contract",
+      "covers": [
+        "Equals and hashCode",
+        "Object class"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Objects.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/arraylist.md",
+      "name": "arraylist",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "06 \u2014 Arrays and Collections",
+      "difficulty": "Beginner",
+      "topic": "Java ArrayList",
+      "covers": [
+        "ArrayList"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html",
+        "https://dev.java/learn/collections/"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/generics_wildcards.md",
+      "name": "generics_wildcards",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "07 \u2014 Generics",
+      "difficulty": "Advanced",
+      "topic": "Java Generic Methods, Bounded Types, and Wildcards",
+      "covers": [
+        "Generic methods",
+        "Bounded types",
+        "Wildcards",
+        "Upper bounds",
+        "Lower bounds",
+        "PECS principle",
+        "Type parameters"
+      ],
+      "sources": [
+        "https://dev.java/learn/generics/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.5.1",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.4"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/try_with_resources.md",
+      "name": "try_with_resources",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "08 \u2014 Exceptions",
+      "difficulty": "Intermediate",
+      "topic": "Java Exceptions: try-catch-finally and try-with-resources",
+      "covers": [
+        "Try and catch",
+        "Finally",
+        "Throw",
+        "Throws",
+        "Checked exceptions",
+        "Unchecked exceptions",
+        "Custom exceptions",
+        "Try-with-resources"
+      ],
+      "sources": [
+        "https://dev.java/learn/exceptions/",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/AutoCloseable.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/stream_api.md",
+      "name": "stream_api",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "09 \u2014 Functional Programming",
+      "difficulty": "Intermediate",
+      "topic": "Java Stream API: map, filter, reduce, collect",
+      "covers": [
+        "Stream API",
+        "Map",
+        "Filter",
+        "Reduce",
+        "Collectors"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+        "https://dev.java/learn/streams/"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/virtual_threads.md",
+      "name": "virtual_threads",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "11 \u2014 Concurrency",
+      "difficulty": "Advanced",
+      "topic": "Java 21 Virtual Threads",
+      "covers": [
+        "Virtual threads"
+      ],
+      "sources": [
+        "https://dev.java/learn/virtual-threads/",
+        "https://openjdk.org/jeps/444"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "java/binary_search.md",
+      "name": "binary_search",
+      "language": "Java",
+      "version": "Java 21",
+      "category": "Data Structures and Algorithms",
+      "difficulty": "Intermediate",
+      "topic": "Binary Search in Java",
+      "covers": [
+        "Binary search"
+      ],
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html#binarySearch(int%5B%5D,int)",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/variables_and_dynamic_typing.md",
+      "name": "variables_and_dynamic_typing",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "01 \u2014 Fundamentals",
+      "difficulty": "Beginner",
+      "topic": "Python Variables and Dynamic Typing",
+      "covers": [
+        "Variables",
+        "Dynamic typing",
+        "Identifiers"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/introduction.html",
+        "https://docs.python.org/3.12/reference/datamodel.html",
+        "https://docs.python.org/3.12/reference/lexical_analysis.html#identifiers"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/mutability_and_immutability.md",
+      "name": "mutability_and_immutability",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "02 \u2014 Data Types and Operators",
+      "difficulty": "Beginner",
+      "topic": "Python Mutability and Immutability",
+      "covers": [
+        "Mutability and immutability"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/reference/datamodel.html#objects-values-and-types",
+        "https://docs.python.org/3.12/library/stdtypes.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/lists.md",
+      "name": "lists",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "04 \u2014 Data Structures",
+      "difficulty": "Beginner",
+      "topic": "Python Lists and Slicing",
+      "covers": [
+        "Lists",
+        "Slicing"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/datastructures.html#more-on-lists",
+        "https://docs.python.org/3.12/library/stdtypes.html#list",
+        "https://docs.python.org/3.12/tutorial/introduction.html#lists"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/dictionaries.md",
+      "name": "dictionaries",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "04 \u2014 Data Structures",
+      "difficulty": "Beginner",
+      "topic": "Python Dictionaries",
+      "covers": [
+        "Dictionaries",
+        "Dictionary comprehensions"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries",
+        "https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/function_parameters.md",
+      "name": "function_parameters",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "05 \u2014 Functions",
+      "difficulty": "Beginner",
+      "topic": "Python Function Parameters and Arguments",
+      "covers": [
+        "Parameters and arguments",
+        "Default arguments",
+        "Keyword arguments",
+        "Positional-only arguments",
+        "Keyword-only arguments",
+        "args and kwargs"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions",
+        "https://docs.python.org/3.12/tutorial/controlflow.html#more-on-defining-functions",
+        "https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/try_except_finally.md",
+      "name": "try_except_finally",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "07 \u2014 Exceptions",
+      "difficulty": "Beginner",
+      "topic": "Python Exceptions: try, except, else, finally, raise",
+      "covers": [
+        "Try and except",
+        "Else and finally",
+        "Raise",
+        "Custom exceptions",
+        "Exception chaining"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/errors.html",
+        "https://docs.python.org/3.12/library/exceptions.html"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/generators.md",
+      "name": "generators",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "10 \u2014 Intermediate Python",
+      "difficulty": "Intermediate",
+      "topic": "Python Generators and yield",
+      "covers": [
+        "Generators",
+        "Yield"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/classes.html#generators",
+        "https://docs.python.org/3.12/reference/expressions.html#yield-expressions",
+        "https://docs.python.org/3.12/glossary.html#term-generator"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/decorators.md",
+      "name": "decorators",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "10 \u2014 Intermediate Python",
+      "difficulty": "Intermediate",
+      "topic": "Python Decorators",
+      "covers": [
+        "Decorators"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions",
+        "https://docs.python.org/3.12/library/functools.html#functools.wraps"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/match_case.md",
+      "name": "match_case",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "03 \u2014 Control Flow",
+      "difficulty": "Intermediate",
+      "topic": "Python match-case Structural Pattern Matching",
+      "covers": [
+        "Match-case"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/tutorial/controlflow.html#match-statements",
+        "https://docs.python.org/3.12/reference/compound_stmts.html#the-match-statement"
+      ],
+      "code_executed": true
+    },
+    {
+      "file": "python/binary_search.md",
+      "name": "binary_search",
+      "language": "Python",
+      "version": "Python 3.12",
+      "category": "Data Structures and Algorithms",
+      "difficulty": "Intermediate",
+      "topic": "Binary Search in Python",
+      "covers": [
+        "Binary search"
+      ],
+      "sources": [
+        "https://docs.python.org/3.12/library/bisect.html",
+        "https://docs.python.org/3.12/tutorial/controlflow.html#for-statements"
+      ],
+      "code_executed": true
+    }
+  ]
+}

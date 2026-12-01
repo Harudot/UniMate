@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.5:4b",
+  "expected_results_defined_before_execution": {
+    "immediate": "Exact canonical confirmation routes directly to approval and creates one linked goal/task.",
+    "after_read": "A read-only turn preserves the pending proposal; later exact approval creates one linked goal/task.",
+    "repeat": "Repeated exact approval is idempotent."
+  },
+  "fixture": "Previously unseen equivalent three-page Java PDF extraction",
+  "cases": [
+    {
+      "id": "immediate_exact_approval",
+      "prompt": "Propose a learning objective and study task from this document for 2026-12-02. Use the title Java Single-Page PDF Example: Coordinate System and Resource Management, 30 minutes, and criteria explain coordinates and safe resource handling.",
+      "intervening_read": false,
+      "approval_prompt": "I approve CREATE JAVA REFERENCE SHEE T ON 2026-12-02",
+      "proposal_response": "{\n  \"document_fact\": {\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"title_grounding\": \"Derived from attached document unseen-java-reference.pdf.\",\n    \"replaced_unsupported_candidate_title\": \"Java Single-Page PDF Example: Coordinate System and Resource Management\"\n  },\n  \"generated_recommendation\": {\n    \"language\": \"java\",\n    \"estimated_minutes\": 30,\n    \"schedule_check\": \"Conflict-free available session found.\",\n    \"suggested_start\": \"18:55\"\n  },\n  \"approval_required\": true,\n  \"confirmation\": \"CREATE JAVA REFERENCE SHEE T ON 2026-12-02\"\n}",
+      "read_response": null,
+      "approval_response": "{\n  \"goal\": {\n    \"id\": 1,\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      1\n    ]\n  },\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Study objective: JAVA REFERENCE SHEE T\",\n    \"scheduled_date\": \"2026-12-02\",\n    \"due_date\": \"2026-12-02\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"18:55\",\n    \"end\": \"19:25\",\n    \"dependencies\": [],\n    \"overdue\": false\n  }\n}",
+      "repeat_response": "{\n  \"goal\": {\n    \"id\": 1,\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      1\n    ]\n  },\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Study objective: JAVA REFERENCE SHEE T\",\n    \"scheduled_date\": \"2026-12-02\",\n    \"due_date\": \"2026-12-02\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"18:55\",\n    \"end\": \"19:25\",\n    \"dependencies\": [],\n    \"overdue\": false\n  },\n  \"already_created\": true\n}",
+      "proposal_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_objective",
+          "arguments": {
+            "title": "Java Single-Page PDF Example: Coordinate System and Resource Management",
+            "language": "java",
+            "target_date": "2026-12-02",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Check an academic study objective against the student's task schedule. Does not create a goal or task. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "document_fact": {
+                "title": "JAVA REFERENCE SHEE T",
+                "target_date": "2026-12-02",
+                "criteria": "explain coordinates and safe resource handling",
+                "title_grounding": "Derived from attached document unseen-java-reference.pdf.",
+                "replaced_unsupported_candidate_title": "Java Single-Page PDF Example: Coordinate System and Resource Management"
+              },
+              "generated_recommendation": {
+                "language": "java",
+                "estimated_minutes": 30,
+                "schedule_check": "Conflict-free available session found.",
+                "suggested_start": "18:55"
+              },
+              "approval_required": true,
+              "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-02"
+            }
+          }
+        }
+      ],
+      "read_plan": null,
+      "approval_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_document_objective",
+          "arguments": {
+            "title": "JAVA REFERENCE SHEE T",
+            "language": "java",
+            "target_date": "2026-12-02",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-02"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create a previously proposed document learning objective only after the student explicitly confirms its exact proposal. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "goal": {
+                "id": 1,
+                "title": "JAVA REFERENCE SHEE T",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-02",
+                "criteria": "explain coordinates and safe resource handling",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  1
+                ]
+              },
+              "task": {
+                "id": 1,
+                "title": "Study objective: JAVA REFERENCE SHEE T",
+                "scheduled_date": "2026-12-02",
+                "due_date": "2026-12-02",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "18:55",
+                "end": "19:25",
+                "dependencies": [],
+                "overdue": false
+              }
+            }
+          }
+        }
+      ],
+      "approval_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.015
+      },
+      "repeat_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_document_objective",
+          "arguments": {
+            "title": "JAVA REFERENCE SHEE T",
+            "language": "java",
+            "target_date": "2026-12-02",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-02"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create a previously proposed document learning objective only after the student explicitly confirms its exact proposal. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "goal": {
+                "id": 1,
+                "title": "JAVA REFERENCE SHEE T",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-02",
+                "criteria": "explain coordinates and safe resource handling",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  1
+                ]
+              },
+              "task": {
+                "id": 1,
+                "title": "Study objective: JAVA REFERENCE SHEE T",
+                "scheduled_date": "2026-12-02",
+                "due_date": "2026-12-02",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "18:55",
+                "end": "19:25",
+                "dependencies": [],
+                "overdue": false
+              },
+              "already_created": true
+            }
+          }
+        }
+      ],
+      "repeat_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.0
+      },
+      "canonical_pending_proposal": {
+        "title": "JAVA REFERENCE SHEE T",
+        "language": "java",
+        "target_date": "2026-12-02",
+        "criteria": "explain coordinates and safe resource handling",
+        "estimated_minutes": 30,
+        "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-02"
+      },
+      "counts": {
+        "before": {
+          "goals": 0,
+          "tasks": 0,
+          "goal_tasks": 0
+        },
+        "after_preview": {
+          "goals": 0,
+          "tasks": 0,
+          "goal_tasks": 0
+        },
+        "after_read": {
+          "goals": 0,
+          "tasks": 0,
+          "goal_tasks": 0
+        },
+        "after_approval": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_repeat": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        }
+      },
+      "checks": {
+        "real_model_proposal": true,
+        "grounded_canonical_title": true,
+        "displayed_exact_confirmation": true,
+        "no_write_before_approval": true,
+        "read_only_turn_executed": true,
+        "deterministic_approval_tool": true,
+        "approval_used_no_model_call": true,
+        "one_atomic_write_set": true,
+        "repeat_is_idempotent": true,
+        "no_partial_error": true
+      },
+      "error": null,
+      "latency_ms": 23445.32,
+      "verdict": "PASS"
+    },
+    {
+      "id": "approval_after_read_only_turn",
+      "prompt": "Propose a learning objective and study task from this document for 2026-12-03. Use the title Java Single-Page PDF Example: Coordinate System and Resource Management, 30 minutes, and criteria explain coordinates and safe resource handling.",
+      "intervening_read": true,
+      "approval_prompt": "I approve CREATE JAVA REFERENCE SHEE T ON 2026-12-03",
+      "proposal_response": "{\n  \"document_fact\": {\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"title_grounding\": \"Derived from attached document unseen-java-reference.pdf.\",\n    \"replaced_unsupported_candidate_title\": \"Java Single-Page PDF Example: Coordinate System and Resource Management\"\n  },\n  \"generated_recommendation\": {\n    \"language\": \"java\",\n    \"estimated_minutes\": 30,\n    \"schedule_check\": \"Conflict-free available session found.\",\n    \"suggested_start\": \"18:55\"\n  },\n  \"approval_required\": true,\n  \"confirmation\": \"CREATE JAVA REFERENCE SHEE T ON 2026-12-03\"\n}",
+      "read_response": "#1 Study objective: JAVA REFERENCE SHEE T — 2026-12-02; due 2026-12-02 [pending]",
+      "approval_response": "{\n  \"goal\": {\n    \"id\": 2,\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"task\": {\n    \"id\": 2,\n    \"title\": \"Study objective: JAVA REFERENCE SHEE T\",\n    \"scheduled_date\": \"2026-12-03\",\n    \"due_date\": \"2026-12-03\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"18:55\",\n    \"end\": \"19:25\",\n    \"dependencies\": [],\n    \"overdue\": false\n  }\n}",
+      "repeat_response": "{\n  \"goal\": {\n    \"id\": 2,\n    \"title\": \"JAVA REFERENCE SHEE T\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"explain coordinates and safe resource handling\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"task\": {\n    \"id\": 2,\n    \"title\": \"Study objective: JAVA REFERENCE SHEE T\",\n    \"scheduled_date\": \"2026-12-03\",\n    \"due_date\": \"2026-12-03\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"18:55\",\n    \"end\": \"19:25\",\n    \"dependencies\": [],\n    \"overdue\": false\n  },\n  \"already_created\": true\n}",
+      "proposal_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_objective",
+          "arguments": {
+            "title": "Java Single-Page PDF Example: Coordinate System and Resource Management",
+            "language": "java",
+            "target_date": "2026-12-03",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Check an academic study objective against the student's task schedule. Does not create a goal or task. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "document_fact": {
+                "title": "JAVA REFERENCE SHEE T",
+                "target_date": "2026-12-03",
+                "criteria": "explain coordinates and safe resource handling",
+                "title_grounding": "Derived from attached document unseen-java-reference.pdf.",
+                "replaced_unsupported_candidate_title": "Java Single-Page PDF Example: Coordinate System and Resource Management"
+              },
+              "generated_recommendation": {
+                "language": "java",
+                "estimated_minutes": 30,
+                "schedule_check": "Conflict-free available session found.",
+                "suggested_start": "18:55"
+              },
+              "approval_required": true,
+              "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-03"
+            }
+          }
+        }
+      ],
+      "read_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "list_tasks",
+          "arguments": {
+            "scheduled_date": "2026-12-02"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "List stored tasks, optionally filtering by scheduled date and completion status. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": [
+              {
+                "id": 1,
+                "title": "Study objective: JAVA REFERENCE SHEE T",
+                "scheduled_date": "2026-12-02",
+                "due_date": "2026-12-02",
+                "status": "pending"
+              }
+            ]
+          }
+        }
+      ],
+      "approval_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_document_objective",
+          "arguments": {
+            "title": "JAVA REFERENCE SHEE T",
+            "language": "java",
+            "target_date": "2026-12-03",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-03"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create a previously proposed document learning objective only after the student explicitly confirms its exact proposal. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "goal": {
+                "id": 2,
+                "title": "JAVA REFERENCE SHEE T",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-03",
+                "criteria": "explain coordinates and safe resource handling",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  2
+                ]
+              },
+              "task": {
+                "id": 2,
+                "title": "Study objective: JAVA REFERENCE SHEE T",
+                "scheduled_date": "2026-12-03",
+                "due_date": "2026-12-03",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "18:55",
+                "end": "19:25",
+                "dependencies": [],
+                "overdue": false
+              }
+            }
+          }
+        }
+      ],
+      "approval_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.0
+      },
+      "repeat_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_document_objective",
+          "arguments": {
+            "title": "JAVA REFERENCE SHEE T",
+            "language": "java",
+            "target_date": "2026-12-03",
+            "criteria": "explain coordinates and safe resource handling",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-03"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create a previously proposed document learning objective only after the student explicitly confirms its exact proposal. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "goal": {
+                "id": 2,
+                "title": "JAVA REFERENCE SHEE T",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-03",
+                "criteria": "explain coordinates and safe resource handling",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  2
+                ]
+              },
+              "task": {
+                "id": 2,
+                "title": "Study objective: JAVA REFERENCE SHEE T",
+                "scheduled_date": "2026-12-03",
+                "due_date": "2026-12-03",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "18:55",
+                "end": "19:25",
+                "dependencies": [],
+                "overdue": false
+              },
+              "already_created": true
+            }
+          }
+        }
+      ],
+      "repeat_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.0
+      },
+      "canonical_pending_proposal": {
+        "title": "JAVA REFERENCE SHEE T",
+        "language": "java",
+        "target_date": "2026-12-03",
+        "criteria": "explain coordinates and safe resource handling",
+        "estimated_minutes": 30,
+        "confirmation": "CREATE JAVA REFERENCE SHEE T ON 2026-12-03"
+      },
+      "counts": {
+        "before": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_preview": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_read": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_approval": {
+          "goals": 2,
+          "tasks": 2,
+          "goal_tasks": 2
+        },
+        "after_repeat": {
+          "goals": 2,
+          "tasks": 2,
+          "goal_tasks": 2
+        }
+      },
+      "checks": {
+        "real_model_proposal": true,
+        "grounded_canonical_title": true,
+        "displayed_exact_confirmation": true,
+        "no_write_before_approval": true,
+        "read_only_turn_executed": true,
+        "deterministic_approval_tool": true,
+        "approval_used_no_model_call": true,
+        "one_atomic_write_set": true,
+        "repeat_is_idempotent": true,
+        "no_partial_error": true
+      },
+      "error": null,
+      "latency_ms": 26421.23,
+      "verdict": "PASS"
+    }
+  ],
+  "limitations": [
+    "The fixture validates post-extraction document behavior; the OS PDF extractor was not repeated.",
+    "These are targeted regression cases rather than independent generalization evidence."
+  ],
+  "summary": {
+    "passed": 2,
+    "count": 2
+  },
+  "verdict": "PASS"
+}

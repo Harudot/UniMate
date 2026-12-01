@@ -1,0 +1,406 @@
+{
+  "method": "Midpoint between maximum independent negative and minimum positive tuning top score when separated; otherwise minimum positive to preserve tuning recall. Original tuning out-of-knowledge rows are observations, not calibration negatives.",
+  "calibration": {
+    "threshold": 0.5081195797337099,
+    "positive_count": 18,
+    "negative_count": 12,
+    "true_accept": 18,
+    "false_reject": 0,
+    "true_reject": 10,
+    "false_accept": 2,
+    "min_positive": 0.5081195797337099,
+    "max_negative": 0.5564152693272212
+  },
+  "rows": [
+    {
+      "id": "t01",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#3",
+      "top_score": 0.6326888661294514,
+      "top_dense": 0.577304250744836,
+      "top_lexical": 0.46153846153846156
+    },
+    {
+      "id": "t02",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/arrays.md"
+      ],
+      "top_source": "java/arrays.md#1",
+      "top_score": 0.68757341494095,
+      "top_dense": 0.62757341494095,
+      "top_lexical": 0.5
+    },
+    {
+      "id": "t03",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/functions.md"
+      ],
+      "top_source": "python/functions.md#1",
+      "top_score": 0.5401851778860445,
+      "top_dense": 0.48875660645747304,
+      "top_lexical": 0.42857142857142855
+    },
+    {
+      "id": "t04",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/exceptions.md"
+      ],
+      "top_source": "java/exceptions.md#1",
+      "top_score": 0.6906763228925996,
+      "top_dense": 0.6306763228925996,
+      "top_lexical": 0.5
+    },
+    {
+      "id": "t05",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/dictionaries.md"
+      ],
+      "top_source": "python/dictionaries.md#7",
+      "top_score": 0.7267774908622437,
+      "top_dense": 0.7167774908622437,
+      "top_lexical": 0.08333333333333333
+    },
+    {
+      "id": "t06",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/inheritance.md"
+      ],
+      "top_source": "java/inheritance.md#1",
+      "top_score": 0.7676884213455052,
+      "top_dense": 0.7162598499169338,
+      "top_lexical": 0.42857142857142855
+    },
+    {
+      "id": "t07",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#2",
+      "top_score": 0.5228029707320767,
+      "top_dense": 0.5094696373987434,
+      "top_lexical": 0.1111111111111111
+    },
+    {
+      "id": "t07",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6863235509399177,
+      "top_dense": 0.6329902176065844,
+      "top_lexical": 0.4444444444444444
+    },
+    {
+      "id": "t08",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/arrays.md"
+      ],
+      "top_source": "java/arrays.md#1",
+      "top_score": 0.6144946133743858,
+      "top_dense": 0.5708582497380222,
+      "top_lexical": 0.36363636363636365
+    },
+    {
+      "id": "t09",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/functions.md"
+      ],
+      "top_source": "python/functions.md#1",
+      "top_score": 0.5473029078103375,
+      "top_dense": 0.4993029078103375,
+      "top_lexical": 0.4
+    },
+    {
+      "id": "t10",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md",
+        "java/arrays.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.7464824313419757,
+      "top_dense": 0.679815764675309,
+      "top_lexical": 0.5555555555555556
+    },
+    {
+      "id": "t11",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#7",
+      "top_score": 0.5081195797337099,
+      "top_dense": 0.47119650281063297,
+      "top_lexical": 0.3076923076923077
+    },
+    {
+      "id": "t12",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md",
+        "java/arrays.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.5356366431158346,
+      "top_dense": 0.48763664311583454,
+      "top_lexical": 0.4
+    },
+    {
+      "id": "t13",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/dictionaries.md"
+      ],
+      "top_source": "python/dictionaries.md#5",
+      "top_score": 0.6421491098886344,
+      "top_dense": 0.6052260329655574,
+      "top_lexical": 0.3076923076923077
+    },
+    {
+      "id": "t14",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/inheritance.md"
+      ],
+      "top_source": "java/inheritance.md#2",
+      "top_score": 0.7268936022634143,
+      "top_dense": 0.6240364594062714,
+      "top_lexical": 0.8571428571428571
+    },
+    {
+      "id": "t15",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#3",
+      "top_score": 0.5340258013216866,
+      "top_dense": 0.48902580132168666,
+      "top_lexical": 0.375
+    },
+    {
+      "id": "t15",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6751059923756636,
+      "top_dense": 0.6001059923756636,
+      "top_lexical": 0.625
+    },
+    {
+      "id": "t16",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6937848994489951,
+      "top_dense": 0.6137848994489952,
+      "top_lexical": 0.6666666666666666
+    },
+    {
+      "id": "t17",
+      "origin": "tuning",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/generators.md#11",
+      "top_score": 0.353587737037212,
+      "top_dense": 0.353587737037212,
+      "top_lexical": 0.0
+    },
+    {
+      "id": "t18",
+      "origin": "tuning",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/virtual_threads.md#2",
+      "top_score": 0.7715843458957156,
+      "top_dense": 0.7049176792290489,
+      "top_lexical": 0.5555555555555556
+    },
+    {
+      "id": "en01",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/try_except_finally.md#8",
+      "top_score": 0.4322627478887146,
+      "top_dense": 0.4151198907458575,
+      "top_lexical": 0.14285714285714285
+    },
+    {
+      "id": "en02",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/function_parameters.md#6",
+      "top_score": 0.38535289775753245,
+      "top_dense": 0.37035289775753244,
+      "top_lexical": 0.125
+    },
+    {
+      "id": "en03",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/function_parameters.md#6",
+      "top_score": 0.33729952385312845,
+      "top_dense": 0.3132995238531284,
+      "top_lexical": 0.2
+    },
+    {
+      "id": "en04",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/try_except_finally.md#10",
+      "top_score": 0.35301107367524687,
+      "top_dense": 0.35301107367524687,
+      "top_lexical": 0.0
+    },
+    {
+      "id": "en05",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/function_parameters.md#5",
+      "top_score": 0.35599106765064903,
+      "top_dense": 0.343991067650649,
+      "top_lexical": 0.1
+    },
+    {
+      "id": "en06",
+      "origin": "calibration",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/function_parameters.md#6",
+      "top_score": 0.3838966776950557,
+      "top_dense": 0.3638966776950557,
+      "top_lexical": 0.16666666666666666
+    },
+    {
+      "id": "en07",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/records.md#3",
+      "top_score": 0.33722737540002073,
+      "top_dense": 0.31056070873335406,
+      "top_lexical": 0.2222222222222222
+    },
+    {
+      "id": "en08",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/virtual_threads.md#9",
+      "top_score": 0.5393004966805379,
+      "top_dense": 0.5093004966805379,
+      "top_lexical": 0.25
+    },
+    {
+      "id": "en09",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/records.md#10",
+      "top_score": 0.5564152693272212,
+      "top_dense": 0.5564152693272212,
+      "top_lexical": 0.0
+    },
+    {
+      "id": "en10",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/virtual_threads.md#7",
+      "top_score": 0.3435925910543853,
+      "top_dense": 0.32859259105438526,
+      "top_lexical": 0.125
+    },
+    {
+      "id": "en11",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/inheritance.md#1",
+      "top_score": 0.3667159215695473,
+      "top_dense": 0.34957306442669017,
+      "top_lexical": 0.14285714285714285
+    },
+    {
+      "id": "en12",
+      "origin": "calibration",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/virtual_threads.md#9",
+      "top_score": 0.4607519017824381,
+      "top_dense": 0.4607519017824381,
+      "top_lexical": 0.0
+    }
+  ]
+}

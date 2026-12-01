@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "phase": "UniMate V2 Phase 5.5",
+  "status": "COMPLETED",
+  "architecture": "Architecture A; one agent; six interconnected skills; SQLite; Ollama",
+  "acceptance_review": {
+    "phase5.1": {"status": "COMPLETED", "artifact": "EVALUATION.baseline.json", "evidence": "36 pre-annotated questions split 18 tuning and 18 held-out; reproducible baseline metrics"},
+    "phase5.2": {"status": "COMPLETED", "artifact": "EVALUATION.phase5.2.json", "evidence": "corpus and section/code/metadata/incremental/rollback chunking verification"},
+    "phase5.3": {"status": "COMPLETED", "artifact": "EVALUATION.phase5.3.json", "evidence": "deterministic evidence sufficiency, language filtering, explicit insufficient outcome"},
+    "phase5.3.1": {"status": "COMPLETED", "artifacts": ["KNOWLEDGE_VALIDATION.json", "INGESTION.phase5-dataset.json"], "evidence": "30 documents, 236 chunks, zero validation errors, student records preserved"},
+    "phase5.3.2": {"status": "COMPLETED", "artifact": "EVALUATION.expanded-optimized.json", "evidence": "independent tuning/calibration/final splits; hybrid retained based on measurements"},
+    "phase5.4": {"status": "COMPLETED", "artifacts": ["EVALUATION.phase5.4.json", "EVALUATION.phase5.4-reviewed.json"], "evidence": "original artifact preserved; reviewed result 10 PASS, 0 PARTIAL, 0 FAIL; 8 regression and 2 fresh cases"},
+    "missing_mandatory_criteria": []
+  },
+  "historical_summary": {
+    "original_baseline": {"documents": 9, "chunks": 13, "held_out_hit_at_1": 0.875, "held_out_hit_at_3": 1.0, "held_out_hit_at_5": 1.0, "held_out_mrr": 0.9271, "unknown_rejection": "0/2"},
+    "expanded_corpus": {"documents": 30, "chunks": 236, "ingestion_seconds": 66.829, "sqlite_bytes": 3055616, "validation_errors": 0},
+    "retrieval_optimization": {"python_threshold": 0.590853348340388, "java_threshold": 0.6302285714172178, "selected_method": "existing dense plus 0.12 lexical hybrid"},
+    "answer_quality": {"reviewed_pass": 10, "reviewed_partial": 0, "reviewed_fail": 0, "regression_cases": 8, "fresh_cases": 2}
+  },
+  "final_retrieval": {
+    "artifact": "EVALUATION.phase5-final-retrieval.json",
+    "dataset": "tests/rag_eval_expanded.json final split; unchanged",
+    "corpus": {"documents": 30, "chunks": 236},
+    "raw": {"hit_at_1": 1.0, "hit_at_3": 1.0, "hit_at_5": 1.0, "mrr": 1.0},
+    "accepted": {"hit_at_1": 1.0, "hit_at_3": 1.0, "hit_at_5": 1.0, "mrr": 1.0},
+    "unknown_rejection": {"rejected": 4, "count": 4},
+    "false_acceptance": {"count": 0, "rate": 0.0},
+    "false_rejection": {"count": 0, "rate": 0.0},
+    "comparison_coverage": {"complete": 2, "count": 2},
+    "latency_ms": {"median": 460.17, "p95": 911.08}
+  },
+  "integration": {
+    "offline_command": "python -B -m unittest discover -q",
+    "result": {"passed": 75, "failed": 0, "seconds": 6.353},
+    "coverage": ["task management and scheduling", "adaptive self-education", "academic document assistant", "all six skills", "student profile and persistent progress", "agent and tool regressions"]
+  },
+  "docker": {
+    "compose_config": {"status": "PASSED", "command": "docker compose -p unimate-phase5-final config -q", "exit_code": 0},
+    "evidence_source": "USER_EXECUTED_WINDOWS_POWERSHELL",
+    "image_build": {"status": "PASSED", "duration_seconds": 10.5},
+    "isolated_volume": {"status": "PASSED", "name": "unimate-phase5-final_unimate-data", "created": true},
+    "network": {"status": "PASSED", "created": true},
+    "ollama_connectivity": {"status": "PASSED", "models_ready": ["qwen3.5:4b", "qwen3-embedding:4b"]},
+    "ingestion": {"status": "PASSED", "documents": 30, "updated": 30, "removed": 0},
+    "demo_task_creation": "PASSED",
+    "python_information": "PASSED: correct None explanation, uncertainty disclosure, source references",
+    "java_information": "PASSED: correct ArrayList add/get explanation and source references",
+    "unsupported_rejection": "PASSED: Java version 27 garbage collector question correctly rejected",
+    "sqlite_persistence": {"status": "PASSED", "across_separate_containers": true, "task": "#2 Practice Python lists — 2026-11-27; due 2026-11-29 [pending]"},
+    "earlier_sandbox_attempt": {"status": "BLOCKED", "error": "permission denied while trying to connect to the docker API at npipe:////./pipe/docker_engine", "superseded_by_user_execution": true},
+    "manual_commands": [
+      "docker compose -p unimate-phase5-final build",
+      "docker compose -p unimate-phase5-final run --rm unimate doctor",
+      "docker compose -p unimate-phase5-final run --rm unimate ingest",
+      "docker compose -p unimate-phase5-final run --rm unimate seed-demo",
+      "docker compose -p unimate-phase5-final run --rm unimate ask \"What does a Python function return if it reaches the end without return?\"",
+      "docker compose -p unimate-phase5-final run --rm unimate ask \"How do Java ArrayList add and get work?\"",
+      "docker compose -p unimate-phase5-final run --rm unimate ask \"Explain Java distributed garbage collector pause guarantees for version 27.\"",
+      "docker compose -p unimate-phase5-final run --rm unimate ask \"Show my tasks for November 27, 2026.\""
+    ],
+    "isolation": "User verified isolated volume unimate-phase5-final_unimate-data; existing agent_unimate-data volume was not targeted.",
+    "verification_attribution": "Docker build and runtime evidence was executed by the user in Windows PowerShell, not by the sandbox agent."
+  },
+  "artifact_integrity": {
+    "EVALUATION.baseline.json": "2defa92159ee85faaa1c8795319512b5e5c91a9ecc537573248ef1c41a5fd5fb",
+    "EVALUATION.expanded-optimized.json": "96006b82579cd7b35b3863da3098ac0390f92f2ddde245caa76daaf133518206",
+    "EVALUATION.phase5.4.json": "4507bd3b52e6942ef9a1ebb710b2cd0adbf0ed57d36aedb127dbabcda8f57bda",
+    "EVALUATION.phase5.4-reviewed.json": "a6f91c647bc772e11b991fe6edbdd815d8132d670b5795f9957b03188adf2d5b",
+    "EVALUATION.phase5-final-retrieval.json": "262b036f3cf3632f9ba6b617e94b5bcd6e0e40edc66d5b723b5e10af5644d795"
+  },
+  "known_limitations": [
+    "Only two Phase 5.4 answer-quality cases are fresh; eight are regression verification.",
+    "Bounded query decomposition covers measured Python function-code and Python/Java parameter-comparison wording gaps.",
+    "Latency is a single local run and includes embedding inference.",
+    "Final Docker evidence is user-executed. Answer-quality review used eight regression cases and two fresh cases; the fresh sample is limited.",
+    "Bounded query decomposition is intentionally restricted to the measured Python function-code and Python/Java parameter-comparison query patterns."
+  ]
+}

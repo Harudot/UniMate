@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.5:4b",
+  "expected_results_defined_before_execution": {
+    "document": "Real-model proposal followed by unambiguous short approval creates one linked goal/task.",
+    "career": "Real-model career proposal followed by short approval creates canonical milestone, goal and task.",
+    "schedule": "Real-model schedule proposal followed by short approval applies its existing schedule atomically.",
+    "all": "Approval turns use zero model calls and exact repeated confirmation is idempotent."
+  },
+  "fixture": "Isolated student database and unseen-equivalent two-page Java PDF extraction",
+  "cases": [
+    {
+      "id": "document_short_approval",
+      "prompt": "Propose a Java inheritance learning objective and study task from this document for 2026-12-02, 30 minutes.",
+      "short_approval": "yes, approve it",
+      "canonical_confirmation": "CREATE JAVA REFERENCE SHEET ON 2026-12-02",
+      "proposal_response": "{\n  \"document_fact\": {\n    \"title\": \"JAVA REFERENCE SHEET\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.\",\n    \"title_grounding\": \"Derived from attached document unseen-java-notes.pdf.\",\n    \"replaced_unsupported_candidate_title\": \"Java Inheritance Concepts and Application\"\n  },\n  \"generated_recommendation\": {\n    \"language\": \"java\",\n    \"estimated_minutes\": 30,\n    \"schedule_check\": \"Conflict-free available session found.\",\n    \"suggested_start\": \"09:00\"\n  },\n  \"approval_required\": true,\n  \"confirmation\": \"CREATE JAVA REFERENCE SHEET ON 2026-12-02\"\n}",
+      "approval_response": "{\n  \"goal\": {\n    \"id\": 1,\n    \"title\": \"JAVA REFERENCE SHEET\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      1\n    ]\n  },\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Study objective: JAVA REFERENCE SHEET\",\n    \"scheduled_date\": \"2026-12-02\",\n    \"due_date\": \"2026-12-02\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"09:00\",\n    \"end\": \"09:30\",\n    \"dependencies\": [],\n    \"overdue\": false\n  }\n}",
+      "repeat_response": "{\n  \"goal\": {\n    \"id\": 1,\n    \"title\": \"JAVA REFERENCE SHEET\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-02\",\n    \"criteria\": \"Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      1\n    ]\n  },\n  \"task\": {\n    \"id\": 1,\n    \"title\": \"Study objective: JAVA REFERENCE SHEET\",\n    \"scheduled_date\": \"2026-12-02\",\n    \"due_date\": \"2026-12-02\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"09:00\",\n    \"end\": \"09:30\",\n    \"dependencies\": [],\n    \"overdue\": false\n  },\n  \"already_created\": true\n}",
+      "proposal_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_objective",
+          "arguments": {
+            "title": "Java Inheritance Concepts and Application",
+            "language": "java",
+            "target_date": "2026-12-02",
+            "criteria": "Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.",
+            "estimated_minutes": 30
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Check an academic study objective against the student's task schedule. Does not create a goal or task. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "document_fact": {
+                "title": "JAVA REFERENCE SHEET",
+                "target_date": "2026-12-02",
+                "criteria": "Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.",
+                "title_grounding": "Derived from attached document unseen-java-notes.pdf.",
+                "replaced_unsupported_candidate_title": "Java Inheritance Concepts and Application"
+              },
+              "generated_recommendation": {
+                "language": "java",
+                "estimated_minutes": 30,
+                "schedule_check": "Conflict-free available session found.",
+                "suggested_start": "09:00"
+              },
+              "approval_required": true,
+              "confirmation": "CREATE JAVA REFERENCE SHEET ON 2026-12-02"
+            }
+          }
+        }
+      ],
+      "approval_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_document_objective",
+          "arguments": {
+            "title": "JAVA REFERENCE SHEET",
+            "language": "java",
+            "target_date": "2026-12-02",
+            "criteria": "Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE JAVA REFERENCE SHEET ON 2026-12-02"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create a previously proposed document learning objective only after the student explicitly confirms its exact proposal. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "goal": {
+                "id": 1,
+                "title": "JAVA REFERENCE SHEET",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-02",
+                "criteria": "Understand the basics of Java inheritance, including superclasses and subclasses, and be able to write a simple inheritance example.",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  1
+                ]
+              },
+              "task": {
+                "id": 1,
+                "title": "Study objective: JAVA REFERENCE SHEET",
+                "scheduled_date": "2026-12-02",
+                "due_date": "2026-12-02",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "09:00",
+                "end": "09:30",
+                "dependencies": [],
+                "overdue": false
+              }
+            }
+          }
+        }
+      ],
+      "approval_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.0
+      },
+      "counts": {
+        "before": {
+          "goals": 0,
+          "tasks": 0,
+          "goal_tasks": 0
+        },
+        "after_preview": {
+          "goals": 0,
+          "tasks": 0,
+          "goal_tasks": 0
+        },
+        "after_approval": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_repeat": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        }
+      },
+      "checks": {
+        "one_real_model_proposal": true,
+        "single_unambiguous_pending": true,
+        "preview_did_not_create_student_records": true,
+        "expected_database_effect": true,
+        "deterministic_protected_action": true,
+        "repeat_idempotent": true,
+        "no_partial_error": true,
+        "document_tool": true
+      },
+      "error": null,
+      "latency_ms": 18437.41,
+      "verdict": "PASS"
+    },
+    {
+      "id": "career_short_approval",
+      "prompt": "Propose a Java developer career milestone and practice task for 2026-12-03, 30 minutes.",
+      "short_approval": "confirm",
+      "canonical_confirmation": "CREATE Develop Java types for Java career practice ON 2026-12-03",
+      "proposal_response": "{\n  \"career_milestone\": {\n    \"title\": \"Prepare for Java Developer\",\n    \"category\": \"career\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete the linked Java types learning milestone.\"\n  },\n  \"learning_goal\": {\n    \"title\": \"Develop Java types for Java career practice\",\n    \"category\": \"learning\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete a recorded assessment for java.types and review the result.\",\n    \"topic\": \"java.types\"\n  },\n  \"practice_task\": {\n    \"title\": \"Practice: Java types\",\n    \"scheduled_date\": \"2026-12-03\",\n    \"due_date\": \"2026-12-03\",\n    \"estimated_minutes\": 30,\n    \"suggested_start\": \"09:00\"\n  },\n  \"approval_required\": true,\n  \"confirmation\": \"CREATE Develop Java types for Java career practice ON 2026-12-03\",\n  \"schedule_check\": \"Conflict-free available session found.\",\n  \"writes_records\": false\n}",
+      "approval_response": "{\n  \"career_goal\": {\n    \"id\": 2,\n    \"title\": \"Prepare for Java Developer\",\n    \"category\": \"career\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete the linked Java types learning milestone.\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"learning_goal\": {\n    \"id\": 3,\n    \"title\": \"Develop Java types for Java career practice\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete a recorded assessment for java.types and review the result.\",\n    \"parent_id\": 2,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"task\": {\n    \"id\": 2,\n    \"title\": \"Practice: Java types\",\n    \"scheduled_date\": \"2026-12-03\",\n    \"due_date\": \"2026-12-03\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"09:00\",\n    \"end\": \"09:30\",\n    \"dependencies\": [],\n    \"overdue\": false\n  },\n  \"already_created\": false\n}",
+      "repeat_response": "{\n  \"career_goal\": {\n    \"id\": 2,\n    \"title\": \"Prepare for Java Developer\",\n    \"category\": \"career\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete the linked Java types learning milestone.\",\n    \"parent_id\": null,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"learning_goal\": {\n    \"id\": 3,\n    \"title\": \"Develop Java types for Java career practice\",\n    \"category\": \"learning\",\n    \"cadence\": \"once\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Complete a recorded assessment for java.types and review the result.\",\n    \"parent_id\": 2,\n    \"evidence\": null,\n    \"completed_at\": null,\n    \"task_ids\": [\n      2\n    ]\n  },\n  \"task\": {\n    \"id\": 2,\n    \"title\": \"Practice: Java types\",\n    \"scheduled_date\": \"2026-12-03\",\n    \"due_date\": \"2026-12-03\",\n    \"status\": \"pending\",\n    \"priority\": \"normal\",\n    \"estimated_minutes\": 30,\n    \"actual_minutes\": null,\n    \"break_after\": 0,\n    \"recurrence\": null,\n    \"series_id\": null,\n    \"occurrence_date\": null,\n    \"start\": \"09:00\",\n    \"end\": \"09:30\",\n    \"dependencies\": [],\n    \"overdue\": false\n  },\n  \"already_created\": true\n}",
+      "proposal_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "career_objective",
+          "arguments": {
+            "role": "Java Developer",
+            "target_date": "2026-12-03",
+            "estimated_minutes": 30
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Preview a scheduled career milestone, learning goal and practice task without writing records. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "career_milestone": {
+                "title": "Prepare for Java Developer",
+                "category": "career",
+                "target_date": "2026-12-03",
+                "criteria": "Complete the linked Java types learning milestone."
+              },
+              "learning_goal": {
+                "title": "Develop Java types for Java career practice",
+                "category": "learning",
+                "target_date": "2026-12-03",
+                "criteria": "Complete a recorded assessment for java.types and review the result.",
+                "topic": "java.types"
+              },
+              "practice_task": {
+                "title": "Practice: Java types",
+                "scheduled_date": "2026-12-03",
+                "due_date": "2026-12-03",
+                "estimated_minutes": 30,
+                "suggested_start": "09:00"
+              },
+              "approval_required": true,
+              "confirmation": "CREATE Develop Java types for Java career practice ON 2026-12-03",
+              "schedule_check": "Conflict-free available session found.",
+              "writes_records": false
+            }
+          }
+        }
+      ],
+      "approval_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "approve_career_objective",
+          "arguments": {
+            "role": "java developer",
+            "topic": "java.types",
+            "target_date": "2026-12-03",
+            "estimated_minutes": 30,
+            "confirmation": "CREATE Develop Java types for Java career practice ON 2026-12-03"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Create an exact career proposal after explicit student confirmation. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "career_goal": {
+                "id": 2,
+                "title": "Prepare for Java Developer",
+                "category": "career",
+                "cadence": "once",
+                "target_date": "2026-12-03",
+                "criteria": "Complete the linked Java types learning milestone.",
+                "parent_id": null,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  2
+                ]
+              },
+              "learning_goal": {
+                "id": 3,
+                "title": "Develop Java types for Java career practice",
+                "category": "learning",
+                "cadence": "once",
+                "target_date": "2026-12-03",
+                "criteria": "Complete a recorded assessment for java.types and review the result.",
+                "parent_id": 2,
+                "evidence": null,
+                "completed_at": null,
+                "task_ids": [
+                  2
+                ]
+              },
+              "task": {
+                "id": 2,
+                "title": "Practice: Java types",
+                "scheduled_date": "2026-12-03",
+                "due_date": "2026-12-03",
+                "status": "pending",
+                "priority": "normal",
+                "estimated_minutes": 30,
+                "actual_minutes": null,
+                "break_after": 0,
+                "recurrence": null,
+                "series_id": null,
+                "occurrence_date": null,
+                "start": "09:00",
+                "end": "09:30",
+                "dependencies": [],
+                "overdue": false
+              },
+              "already_created": false
+            }
+          }
+        }
+      ],
+      "approval_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.0
+      },
+      "counts": {
+        "before": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_preview": {
+          "goals": 1,
+          "tasks": 1,
+          "goal_tasks": 1
+        },
+        "after_approval": {
+          "goals": 3,
+          "tasks": 2,
+          "goal_tasks": 3
+        },
+        "after_repeat": {
+          "goals": 3,
+          "tasks": 2,
+          "goal_tasks": 3
+        }
+      },
+      "checks": {
+        "one_real_model_proposal": true,
+        "single_unambiguous_pending": true,
+        "preview_did_not_create_student_records": true,
+        "expected_database_effect": true,
+        "deterministic_protected_action": true,
+        "repeat_idempotent": true,
+        "no_partial_error": true,
+        "career_records_present": true
+      },
+      "error": null,
+      "latency_ms": 18545.32,
+      "verdict": "PASS"
+    },
+    {
+      "id": "schedule_short_approval",
+      "prompt": "Propose my schedule for December 4, 2026.",
+      "short_approval": "approve",
+      "canonical_confirmation": "APPLY SCHEDULE f7033e923c9f4e2aaa6d8e5b92eae21e",
+      "proposal_response": "{\n  \"proposal_id\": \"f7033e923c9f4e2aaa6d8e5b92eae21e\",\n  \"start\": \"2026-12-04\",\n  \"days\": 1,\n  \"blocks\": [\n    {\n      \"id\": 3,\n      \"title\": \"Prepare Java exam\",\n      \"scheduled_date\": \"2026-12-04\",\n      \"start_minute\": 540,\n      \"end_minute\": 570,\n      \"break_after\": 0,\n      \"start\": \"09:00\",\n      \"end\": \"09:30\",\n      \"break_until\": \"09:30\"\n    }\n  ],\n  \"existing_blocks\": [],\n  \"unschedule\": [],\n  \"unscheduled\": [],\n  \"available_minutes\": {\n    \"2026-12-04\": 180\n  },\n  \"planned_work_minutes\": {\n    \"2026-12-04\": 30\n  },\n  \"conflicts\": [],\n  \"approval_required\": true,\n  \"confirmation\": \"APPLY SCHEDULE f7033e923c9f4e2aaa6d8e5b92eae21e\"\n}",
+      "approval_response": "{\n  \"applied\": true,\n  \"proposal_id\": \"f7033e923c9f4e2aaa6d8e5b92eae21e\",\n  \"scheduled_count\": 1\n}",
+      "repeat_response": "{\n  \"applied\": true,\n  \"proposal_id\": \"f7033e923c9f4e2aaa6d8e5b92eae21e\",\n  \"already_applied\": true\n}",
+      "proposal_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "propose_schedule",
+          "arguments": {
+            "start": "2026-12-04",
+            "days": 1,
+            "replan": false
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Preview a daily or weekly schedule for existing tasks. Does not change task times. Set replan to true to move future blocks. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "proposal_id": "f7033e923c9f4e2aaa6d8e5b92eae21e",
+              "start": "2026-12-04",
+              "days": 1,
+              "blocks": [
+                {
+                  "id": 3,
+                  "title": "Prepare Java exam",
+                  "scheduled_date": "2026-12-04",
+                  "start_minute": 540,
+                  "end_minute": 570,
+                  "break_after": 0,
+                  "start": "09:00",
+                  "end": "09:30",
+                  "break_until": "09:30"
+                }
+              ],
+              "existing_blocks": [],
+              "unschedule": [],
+              "unscheduled": [],
+              "available_minutes": {
+                "2026-12-04": 180
+              },
+              "planned_work_minutes": {
+                "2026-12-04": 30
+              },
+              "conflicts": [],
+              "approval_required": true,
+              "confirmation": "APPLY SCHEDULE f7033e923c9f4e2aaa6d8e5b92eae21e"
+            }
+          }
+        }
+      ],
+      "approval_plan": [
+        {
+          "step_id": "step_1",
+          "tool": "apply_schedule",
+          "arguments": {
+            "proposal_id": "f7033e923c9f4e2aaa6d8e5b92eae21e",
+            "confirmation": "APPLY SCHEDULE f7033e923c9f4e2aaa6d8e5b92eae21e"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Apply one exact pending schedule proposal after deterministic student approval. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "applied": true,
+              "proposal_id": "f7033e923c9f4e2aaa6d8e5b92eae21e",
+              "scheduled_count": 1
+            }
+          }
+        }
+      ],
+      "approval_execution": {
+        "status": "success",
+        "model_calls": 0,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 0.016
+      },
+      "counts": {
+        "before": {
+          "goals": 3,
+          "tasks": 3,
+          "goal_tasks": 3
+        },
+        "after_preview": {
+          "goals": 3,
+          "tasks": 3,
+          "goal_tasks": 3
+        },
+        "after_approval": {
+          "goals": 3,
+          "tasks": 3,
+          "goal_tasks": 3
+        },
+        "after_repeat": {
+          "goals": 3,
+          "tasks": 3,
+          "goal_tasks": 3
+        }
+      },
+      "checks": {
+        "one_real_model_proposal": true,
+        "single_unambiguous_pending": true,
+        "preview_did_not_create_student_records": true,
+        "expected_database_effect": true,
+        "deterministic_protected_action": true,
+        "repeat_idempotent": true,
+        "no_partial_error": true,
+        "schedule_applied": true
+      },
+      "error": null,
+      "latency_ms": 13526.55,
+      "verdict": "PASS"
+    }
+  ],
+  "limitations": [
+    "PDF extraction itself was not repeated; the fixture begins with page-preserving extracted text.",
+    "This targeted three-case run is regression evidence, not exhaustive language-variant coverage."
+  ],
+  "summary": {
+    "passed": 3,
+    "count": 3
+  },
+  "verdict": "PASS"
+}

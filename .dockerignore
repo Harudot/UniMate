@@ -1,0 +1,12 @@
+# Production image allowlist. Tests, local data, documentation and archive
+# evidence never enter the Docker build context sent to COPY instructions.
+*
+!task.py
+!requirements.txt
+!unimate/
+!unimate/*.py
+!knowledge/
+!knowledge/**
+!examples/
+!examples/*.csv
+!examples/*.md

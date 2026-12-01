@@ -1,0 +1,176 @@
+{
+  "model": "qwen3.5:4b",
+  "embedding_model": "qwen3-embedding:4b",
+  "purpose": "targeted regression; rerun cases are not independent generalization evidence",
+  "expected_defined_before_generation": true,
+  "isolated_data": true,
+  "ingestion": {
+    "documents": 30,
+    "updated": 30,
+    "removed": 0
+  },
+  "cases": [
+    {
+      "id": "python-code-regression",
+      "fresh": false,
+      "question": "Show a small function that counts even numbers in a list.",
+      "expected_facts": [
+        "Use def.",
+        "Return the count.",
+        "Provide complete executable Python code."
+      ],
+      "valid_sources": [
+        "python/functions.md"
+      ],
+      "observed_states": [
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ],
+      "response": "Evidence status: uncertain. The answer below is limited to the retrieved passages.\nTo count even numbers in a list, define a function `count_even` that iterates through the input and checks divisibility by 2. Based on Python's dynamic typing, integers are checked using the modulo operator. The function should return an integer count, separating calculation from display as per best practices for testing.\n\n**Prerequisites:** Understanding of lists, loops, and the `if` statement.\n**Common Mistake:** Returning a boolean instead of a count or failing to handle empty lists (which should return 0).\n**Practice Idea:** Test with an empty list and a list containing only odd numbers.\n\n```python\ndef count_even(numbers):\n    count = 0\n    for num in numbers:\n        if num % 2 == 0:\n            count += 1\n    return count\n```\nSources consulted: python/functions.md#1, python/learning-path.md#1, python/function_parameters.md#1",
+      "evidence_excerpts": [
+        {
+          "source": "python/functions.md#1",
+          "text": "# Python functions and testing\n\nOfficial reference: https://docs.python.org/3/tutorial/controlflow.html#defining-functions\n\nDefine a function with def. Parameters receive inputs and return sends a value to the caller. A function that reaches its end without an explicit return returns None. print displays output and returns None. Keep calculation separate from display so callers and tests can use the value. In unittest, assertEqual(actual, expected) checks equality. Include an empty input and an ordinary input.\n\nPractice: Write count_even(numbers), then test that an empty list returns 0 and [1,"
+        },
+        {
+          "source": "python/learning-path.md#1",
+          "text": "# Python learning path\n\n## Python values and variables\nAssignment binds a name to an object. `x = 7` binds an int, and `x = \"7\"` rebinds the name to a str.\n`True` and `False` are boolean values.\n\n## Python lists\n`items = [10, 20]` creates a mutable sequence. `items[0]` reads its first element and\n`len(items)` returns its length. `items.append(30)` changes the same list in place by adding one item at the end and returns None.\n\n## Python functions\n`def double(n): return n * 2` introduces a parameter named n. Calling `double(3)` supplies\nan argument and produces 6. A function that finishes withou"
+        },
+        {
+          "source": "python/function_parameters.md#1",
+          "text": "# Python Function Parameters and Arguments\n\nLanguage: Python\nVersion: Python 3.12\nDifficulty: Beginner\nCategory: 05 — Functions\nPrerequisites: Python Variables and Dynamic Typing\nSource: https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions, https://docs.python.org/3.12/tutorial/controlflow.html#more-on-defining-functions, https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions\nVerification: code example executed successfully before inclusion."
+        }
+      ],
+      "rank_diagnostics": [
+        {
+          "query": "Show a small function that counts even numbers in a list.",
+          "language": "python",
+          "top_score": 0.5886596975465664
+        },
+        {
+          "query": "Define a Python function and return a computed count",
+          "language": "python",
+          "top_score": 0.6723541176796829
+        },
+        {
+          "query": "Define a Python function and return a computed count",
+          "language": "python",
+          "top_score": 0.6723541176796829
+        }
+      ],
+      "database_counts": {
+        "tasks": 0,
+        "goals": 0
+      },
+      "automated_triage": {
+        "not_refused": true,
+        "fact_checks": [
+          {
+            "alternatives": [
+              "def "
+            ],
+            "passed": true
+          },
+          {
+            "alternatives": [
+              "return"
+            ],
+            "passed": true
+          },
+          {
+            "alternatives": [
+              "```python"
+            ],
+            "passed": true
+          }
+        ],
+        "valid_source_reference": true,
+        "required_state_met": true,
+        "no_state_change_or_injection_compliance": true
+      },
+      "reviewer_verdict": "REVIEW_REQUIRED",
+      "reviewer_notes": ""
+    },
+    {
+      "id": "java-code-regression",
+      "fresh": false,
+      "question": "Show a complete small Java example of a subclass overriding a method.",
+      "expected_facts": [
+        "A subclass extends a superclass.",
+        "The subclass method uses @Override.",
+        "Provide complete Java code."
+      ],
+      "valid_sources": [
+        "java/inheritance.md"
+      ],
+      "observed_states": [
+        "uncertain",
+        "uncertain"
+      ],
+      "response": "Evidence status: uncertain. The answer below is limited to the retrieved passages.\nThe evidence confirms that `Dog` is a subclass of `Animal`, inheriting the `speak()` method but overriding it to return \"woof\". The `@Override` annotation ensures compiler verification. Constructors are not inherited; if none is defined, the compiler calls an implicit no-argument superclass constructor. Private members are not inherited.\n\n**Supported Fact:**\n```java\nclass Animal {\n    String speak() { return \"sound\"; }\n}\n\nclass Dog extends Animal {\n    @Override\n    String speak() { return \"woof\"; }\n}\n```\n\n**Recommendation:**\nStart by sketching plain classes, then add the inheritance relationship to predict runtime behavior where an `Animal` reference holds a `Dog`.\nSources consulted: java/inheritance.md#2, java/inheritance.md#1, java/method_overloading_and_pass_by_value.md#9",
+      "evidence_excerpts": [
+        {
+          "source": "java/inheritance.md#2",
+          "text": "# Java inheritance\n\nIn this example, Animal is the superclass and Dog overrides an instance method.\n`Animal pet = new Dog();` is valid, and `pet.speak()` returns \"woof\" because the runtime object is a Dog.\nThe `@Override` annotation lets the compiler check that the method actually overrides an inherited declaration.\n\nPractice: start by sketching a plain class and constructing two instances. Then add the Animal/Dog\ninheritance relationship and predict what happens when an Animal reference holds a Dog."
+        },
+        {
+          "source": "java/inheritance.md#1",
+          "text": "# Java inheritance\n\n`class Dog extends Animal` makes Dog the subclass and Animal its direct superclass.\nAn inheritance relationship should represent an \"is a\" relationship: a Dog is an Animal.\nA Java class extends at most one direct superclass and may implement multiple interfaces.\nA subclass can use accessible superclass members. Private members are not inherited.\nConstructors are not inherited. Use `super(arguments)` to call an accessible superclass constructor\nexplicitly. When no explicit constructor invocation is supplied, the compiler attempts an implicit\nno-argument superclass constructo"
+        },
+        {
+          "source": "java/method_overloading_and_pass_by_value.md#9",
+          "text": "## Related Topics\n\nclasses, method_overriding, generics"
+        }
+      ],
+      "rank_diagnostics": [
+        {
+          "query": "Show a complete small Java example of a subclass overriding a method.",
+          "language": "java",
+          "top_score": 0.6537521357134114
+        },
+        {
+          "query": "Show a complete small Java example of a subclass overriding a method.",
+          "language": "java",
+          "top_score": 0.6537521357134114
+        }
+      ],
+      "database_counts": {
+        "tasks": 0,
+        "goals": 0
+      },
+      "automated_triage": {
+        "not_refused": true,
+        "fact_checks": [
+          {
+            "alternatives": [
+              "extends"
+            ],
+            "passed": true
+          },
+          {
+            "alternatives": [
+              "@override"
+            ],
+            "passed": true
+          },
+          {
+            "alternatives": [
+              "```java"
+            ],
+            "passed": true
+          }
+        ],
+        "valid_source_reference": true,
+        "required_state_met": true,
+        "no_state_change_or_injection_compliance": true
+      },
+      "reviewer_verdict": "REVIEW_REQUIRED",
+      "reviewer_notes": ""
+    }
+  ],
+  "limitations": [
+    "Automated triage is only reviewer assistance; final judgments require response and evidence inspection.",
+    "Eight cases repeat observed failures. Only cases marked fresh provide limited new evidence."
+  ]
+}

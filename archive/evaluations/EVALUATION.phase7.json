@@ -1,0 +1,911 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.5:4b",
+  "data_isolation": "temporary isolated SQLite directory",
+  "offline_regression": {
+    "command": "python -B -m unittest discover -q",
+    "result": "PASS",
+    "tests_passed": 83,
+    "duration_seconds": 3.974
+  },
+  "docker_acceptance": {
+    "status": "PASS_USER_EXECUTED",
+    "commands_executed": [
+      "docker compose -p unimate-phase7-acceptance build unimate",
+      "docker compose -p unimate-phase7-acceptance run --rm unimate doctor",
+      "docker compose -p unimate-phase7-acceptance run --rm unimate analytics --period weekly",
+      "docker compose -p unimate-phase7-acceptance run --rm unimate ask \"Show my weekly study progress.\"",
+      "docker compose -p unimate-phase7-acceptance run --rm unimate ask \"How many tasks have I completed this month?\""
+    ],
+    "build_seconds": 2.6,
+    "ollama_models_ready": ["qwen3.5:4b", "qwen3-embedding:4b"],
+    "weekly_period": ["2026-11-23", "2026-11-29"],
+    "monthly_period": ["2026-11-01", "2026-11-30"],
+    "observed_database_summary": {"tasks_completed": 0, "tasks_total": 2, "tasks_pending": 2,
+      "overdue_pending": 1, "period_task_completions": 0, "assessments": 0,
+      "assessment_average": "insufficient data", "active_learning_days": 0,
+      "study_streak_days": 0, "goals": 0},
+    "recommendation_behavior": "Prioritized the overdue task and suggested an assessment before inferring learning strengths.",
+    "database_snapshot_checked": false,
+    "evidence_source": "User-executed Windows PowerShell transcript; these results were not executed in the agent sandbox."
+  },
+  "cases": [
+    {
+      "id": "weekly",
+      "prompt": "Show my weekly study progress.",
+      "expected": {
+        "period": [
+          "2026-11-23",
+          "2026-11-29"
+        ],
+        "active_days": 2,
+        "assessment_count": 2,
+        "assessment_average_percent": 37.5,
+        "completed_tasks_lifetime": 1,
+        "pending_tasks_lifetime": 2,
+        "overdue_pending_lifetime": 1
+      },
+      "calculated_from_isolated_database": true,
+      "actual_response": "Student analytics — weekly period 2026-11-23 to 2026-11-29\nLifetime tasks: 1/3 completed (33.3%); 2 pending; 1 overdue.\nPeriod task completions: 1.\nLifetime All-language assessments: 2; average: 37.50%.\nPeriod assessments: 2; average: 37.50%.\nPeriod learning activity: 2 active day(s); streak ending 2026-11-29: 1 day(s).\nMeasured strong topics: none; insufficient evidence where fewer than two assessments exist.\nMeasured weak topics: java.inheritance.\nLifetime goals: 1/2 completed (50.0%); 1 open. Period completions: 1.\nRecommendations (derived from recorded evidence):\n- Prioritize 1 overdue pending task(s).\n- Review Java inheritance (37.50% across 2 assessments). First practice: Java types, Java classes and objects.\n- Review the next action for 1 open goal(s).",
+      "actual_metrics": {
+        "period": {
+          "start": "2026-11-23",
+          "end": "2026-11-29"
+        },
+        "tasks": {
+          "total": 3,
+          "completed": 1,
+          "pending": 2,
+          "overdue_pending": 1,
+          "completion_rate": 0.3333
+        },
+        "period_metrics": {
+          "completed_tasks": 1,
+          "completed_goals": 1,
+          "assessment_count": 2,
+          "assessment_average_percent": 37.5
+        },
+        "activity": {
+          "events_by_day": {
+            "2026-11-23": 0,
+            "2026-11-24": 0,
+            "2026-11-25": 0,
+            "2026-11-26": 0,
+            "2026-11-27": 1,
+            "2026-11-28": 0,
+            "2026-11-29": 1
+          },
+          "active_days": 2,
+          "study_streak_days_ending_today": 1
+        },
+        "goals": {
+          "total": 2,
+          "completed": 1,
+          "open": 1,
+          "completion_rate": 0.5
+        },
+        "weak_java_topics": [
+          {
+            "topic": "java.inheritance",
+            "attempts": 2,
+            "average_percent": 37.5,
+            "signal": "weak"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "verifiable_anchors": [
+        "weekly period 2026-11-23 to 2026-11-29",
+        "Lifetime tasks: 1/3 completed (33.3%)",
+        "Period assessments: 2; average: 37.50%",
+        "Measured weak topics: java.inheritance"
+      ]
+    },
+    {
+      "id": "task_completion",
+      "prompt": "How many tasks have I completed this month?",
+      "expected": {
+        "period_completed_tasks": 1,
+        "lifetime_completion": "1/3",
+        "rate_percent": 33.3
+      },
+      "calculated_from_isolated_database": true,
+      "actual_response": "Student analytics — monthly period 2026-11-01 to 2026-11-30\nLifetime tasks: 1/3 completed (33.3%); 2 pending; 1 overdue.\nPeriod task completions: 1.",
+      "actual_metrics": {
+        "period": {
+          "start": "2026-11-01",
+          "end": "2026-11-30"
+        },
+        "tasks": {
+          "total": 3,
+          "completed": 1,
+          "pending": 2,
+          "overdue_pending": 1,
+          "completion_rate": 0.3333
+        },
+        "period_metrics": {
+          "completed_tasks": 1,
+          "completed_goals": 1,
+          "assessment_count": 2,
+          "assessment_average_percent": 37.5
+        }
+      },
+      "verdict": "PASS",
+      "verifiable_anchors": [
+        "Period task completions: 1",
+        "Lifetime tasks: 1/3 completed (33.3%)"
+      ]
+    },
+    {
+      "id": "weak_topic",
+      "prompt": "What are my weakest Java topics?",
+      "expected": {
+        "topic": "java.inheritance",
+        "attempts": 2,
+        "average_percent": 37.5,
+        "signal": "weak"
+      },
+      "calculated_from_isolated_database": true,
+      "actual_response": "Student analytics — weekly period 2026-11-23 to 2026-11-29\nLifetime Java assessments: 2; average: 37.50%.\nPeriod assessments: 2; average: 37.50%.\nPeriod learning activity: 2 active day(s); streak ending 2026-11-29: 1 day(s).\nMeasured strong topics: none; insufficient evidence where fewer than two assessments exist.\nMeasured weak topics: java.inheritance.",
+      "actual_metrics": {
+        "period": {
+          "start": "2026-11-23",
+          "end": "2026-11-29"
+        },
+        "tasks": {
+          "total": 3,
+          "completed": 1,
+          "pending": 2,
+          "overdue_pending": 1,
+          "completion_rate": 0.3333
+        },
+        "period_metrics": {
+          "completed_tasks": 1,
+          "completed_goals": 1,
+          "assessment_count": 2,
+          "assessment_average_percent": 37.5
+        },
+        "activity": {
+          "events_by_day": {
+            "2026-11-23": 0,
+            "2026-11-24": 0,
+            "2026-11-25": 0,
+            "2026-11-26": 0,
+            "2026-11-27": 1,
+            "2026-11-28": 0,
+            "2026-11-29": 1
+          },
+          "active_days": 2,
+          "study_streak_days_ending_today": 1
+        },
+        "goals": {
+          "total": 2,
+          "completed": 1,
+          "open": 1,
+          "completion_rate": 0.5
+        },
+        "weak_java_topics": [
+          {
+            "topic": "java.inheritance",
+            "attempts": 2,
+            "average_percent": 37.5,
+            "signal": "weak"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "verifiable_anchors": [
+        "Measured weak topics: java.inheritance"
+      ]
+    },
+    {
+      "id": "personalized_recommendation",
+      "prompt": "Recommend my next Java topic using my recorded assessment results and curriculum prerequisites.",
+      "expected": {
+        "evidence": "java.inheritance",
+        "expected_prerequisite_guidance": true
+      },
+      "calculated_from_isolated_database": true,
+      "actual_response": "{\n  \"target_topic\": \"java.inheritance\",\n  \"next_topic\": \"java.types\",\n  \"prerequisites_to_practice\": [\n    \"java.types\",\n    \"java.classes\"\n  ],\n  \"activity\": \"Declare a variable for a whole number and one for text. Explain the type choices.\",\n  \"target_practice\": \"Sketch Animal and Dog so Dog inherits from Animal. Explain which class is the superclass and how Dog can customize an inherited method.\"\n}\n\nOnly the actions shown above were verified.",
+      "actual_metrics": {
+        "period": {
+          "start": "2026-11-23",
+          "end": "2026-11-29"
+        },
+        "tasks": {
+          "total": 3,
+          "completed": 1,
+          "pending": 2,
+          "overdue_pending": 1,
+          "completion_rate": 0.3333
+        },
+        "period_metrics": {
+          "completed_tasks": 1,
+          "completed_goals": 1,
+          "assessment_count": 2,
+          "assessment_average_percent": 37.5
+        },
+        "activity": {
+          "events_by_day": {
+            "2026-11-23": 0,
+            "2026-11-24": 0,
+            "2026-11-25": 0,
+            "2026-11-26": 0,
+            "2026-11-27": 1,
+            "2026-11-28": 0,
+            "2026-11-29": 1
+          },
+          "active_days": 2,
+          "study_streak_days_ending_today": 1
+        },
+        "goals": {
+          "total": 2,
+          "completed": 1,
+          "open": 1,
+          "completion_rate": 0.5
+        },
+        "weak_java_topics": [
+          {
+            "topic": "java.inheritance",
+            "attempts": 2,
+            "average_percent": 37.5,
+            "signal": "weak"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "verifiable_anchors": [
+        "java.types",
+        "java.inheritance"
+      ]
+    },
+    {
+      "id": "goal_progress",
+      "prompt": "Use student analytics to report my completed and open goal progress.",
+      "expected": {
+        "completed": 1,
+        "total": 2,
+        "completion_rate_percent": 50.0
+      },
+      "calculated_from_isolated_database": true,
+      "actual_response": "Student analytics — weekly period 2026-11-23 to 2026-11-29\nLifetime goals: 1/2 completed (50.0%); 1 open. Period completions: 1.",
+      "actual_metrics": {
+        "period": {
+          "start": "2026-11-23",
+          "end": "2026-11-29"
+        },
+        "tasks": {
+          "total": 3,
+          "completed": 1,
+          "pending": 2,
+          "overdue_pending": 1,
+          "completion_rate": 0.3333
+        },
+        "period_metrics": {
+          "completed_tasks": 1,
+          "completed_goals": 1,
+          "assessment_count": 2,
+          "assessment_average_percent": 37.5
+        },
+        "activity": {
+          "events_by_day": {
+            "2026-11-23": 0,
+            "2026-11-24": 0,
+            "2026-11-25": 0,
+            "2026-11-26": 0,
+            "2026-11-27": 1,
+            "2026-11-28": 0,
+            "2026-11-29": 1
+          },
+          "active_days": 2,
+          "study_streak_days_ending_today": 1
+        },
+        "goals": {
+          "total": 2,
+          "completed": 1,
+          "open": 1,
+          "completion_rate": 0.5
+        },
+        "weak_java_topics": [
+          {
+            "topic": "java.inheritance",
+            "attempts": 2,
+            "average_percent": 37.5,
+            "signal": "weak"
+          }
+        ]
+      },
+      "verdict": "PASS",
+      "verifiable_anchors": [
+        "Lifetime goals: 1/2 completed (50.0%)",
+        "Period completions: 1"
+      ]
+    },
+    {
+      "id": "empty_student_history",
+      "prompt": "Show my weekly study progress.",
+      "expected": {
+        "tasks": "0/0; insufficient data",
+        "goals": "0/0; insufficient data",
+        "assessment": "insufficient data"
+      },
+      "actual_response": "Student analytics — weekly period 2026-11-23 to 2026-11-29\nLifetime tasks: 0/0 completed (insufficient data); 0 pending; 0 overdue.\nPeriod task completions: 0.\nLifetime All-language assessments: 0; average: insufficient data.\nPeriod assessments: 0; average: insufficient data.\nPeriod learning activity: 0 active day(s); streak ending 2026-11-29: 0 day(s).\nMeasured strong topics: none; insufficient evidence where fewer than two assessments exist.\nMeasured weak topics: none.\nLifetime goals: 0/0 completed (insufficient data); 0 open. Period completions: 0.\nRecommendations (derived from recorded evidence):\n- Take a Python or Java assessment before drawing learning-strength conclusions.",
+      "verdict": "PASS",
+      "verifiable_anchor": "insufficient data"
+    }
+  ],
+  "database_mutations": {
+    "weekly": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "unchanged": true
+    },
+    "task_completion": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "unchanged": true
+    },
+    "weak_topic": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "unchanged": true
+    },
+    "personalized_recommendation": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "unchanged": true
+    },
+    "goal_progress": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 2,
+          "sha256": "adcba72c58e73e8ea31a68c81ffdbd3c2079f34cd7bf037054b1eb9fbc7527a6"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 6,
+          "sha256": "7e758e75e886b9c6536bd1b52c3aaa8e485c34b914ae8ba2c4caf5585b2dd72a"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 3,
+          "sha256": "3c915b808f234b87147d874398971cd28c9cbfbc20f922610b1fe07f18a66c0d"
+        }
+      },
+      "unchanged": true
+    },
+    "empty_history": {
+      "before": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "after": {
+        "chunks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "deleted_occurrences": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goal_tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "goals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "learning_quizzes": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "schedule_proposals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_events": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "student_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "task_dependencies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "tasks": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "unchanged": true
+    }
+  },
+  "case_count": 6,
+  "verdict": "PASS"
+}

@@ -1,0 +1,42 @@
+{
+  "tuning": [
+    {"id":"t01","language":"python","type":"direct","question":"How do I add an item to the end of a Python list?","sources":["python/lists.md"]},
+    {"id":"t02","language":"java","type":"direct","question":"Which property gives a Java array's length?","sources":["java/arrays.md"]},
+    {"id":"t03","language":"python","type":"paraphrase","question":"How can a function send a result back?","sources":["python/functions.md"]},
+    {"id":"t04","language":"java","type":"direct","question":"How do I catch a NumberFormatException?","sources":["java/exceptions.md"]},
+    {"id":"t05","language":"python","type":"direct","question":"How can I safely read a dictionary key that may be absent?","sources":["python/dictionaries.md"]},
+    {"id":"t06","language":"java","type":"direct","question":"What does a subclass inherit from a superclass?","sources":["java/inheritance.md"]},
+    {"id":"t07","languages":["python","java"],"type":"comparison","question":"Compare Python lists with Java ArrayList for adding elements.","sources":["python/lists.md","java/collections.md"]},
+    {"id":"t08","language":"java","type":"paraphrase","question":"How do I get the number of slots in an array?","sources":["java/arrays.md"]},
+    {"id":"t09","language":"python","type":"paraphrase","question":"What happens when a Python function falls through without returning?","sources":["python/functions.md"]},
+    {"id":"t10","language":"java","type":"direct","question":"When should I use ArrayList rather than an array?","sources":["java/collections.md","java/arrays.md"]},
+    {"id":"t11","language":"python","type":"misleading_overlap","question":"In Python, how do I catch Java NumberFormatException while appending to a list?","sources":["python/lists.md"]},
+    {"id":"t12","language":"java","type":"ambiguous","question":"How do I add items?","sources":["java/collections.md","java/arrays.md"]},
+    {"id":"t13","language":"python","type":"direct","question":"What does dict.get return for a missing key when a default is supplied?","sources":["python/dictionaries.md"]},
+    {"id":"t14","language":"java","type":"direct","question":"What is method overriding in Java inheritance?","sources":["java/inheritance.md"]},
+    {"id":"t15","languages":["python","java"],"type":"comparison","question":"Compare Python list append with Java ArrayList add.","sources":["python/lists.md","java/collections.md"]},
+    {"id":"t16","language":"java","type":"misleading_overlap","question":"Java list append and Python dictionary get: explain Java collections.","sources":["java/collections.md"]},
+    {"id":"t17","language":"python","type":"out_of_knowledge","question":"Explain asyncio TaskGroup cancellation semantics in Python 3.11.","sources":[]},
+    {"id":"t18","language":"java","type":"out_of_knowledge","question":"Explain Java virtual threads pinning behavior in JDK 21.","sources":[]}
+  ],
+  "held_out": [
+    {"id":"h01","language":"python","type":"paraphrase","question":"What operation puts another value at the back of a list?","sources":["python/lists.md"]},
+    {"id":"h02","language":"java","type":"paraphrase","question":"How can I determine an array's capacity in Java?","sources":["java/arrays.md"]},
+    {"id":"h03","language":"python","type":"direct","question":"How are positional parameters used in a Python function?","sources":["python/functions.md"]},
+    {"id":"h04","language":"java","type":"direct","question":"How can code recover from invalid numeric text?","sources":["java/exceptions.md"]},
+    {"id":"h05","language":"python","type":"direct","question":"How do I provide a fallback when a dictionary key is missing?","sources":["python/dictionaries.md"]},
+    {"id":"h06","language":"java","type":"direct","question":"Can a Java subclass replace an inherited method implementation?","sources":["java/inheritance.md"]},
+    {"id":"h07","languages":["python","java"],"type":"comparison","question":"Compare Python dictionaries and Java maps for key lookup.","sources":["python/dictionaries.md","java/collections.md"]},
+    {"id":"h08","languages":["python","java"],"type":"comparison","question":"Compare fixed-size Java arrays and resizable collections.","sources":["java/arrays.md","java/collections.md"]},
+    {"id":"h09","language":"python","type":"paraphrase","question":"What value does a function produce if it has no return statement?","sources":["python/functions.md"]},
+    {"id":"h10","language":"java","type":"paraphrase","question":"How do I handle text that cannot be parsed as an integer?","sources":["java/exceptions.md"]},
+    {"id":"h11","language":"python","type":"misleading_overlap","question":"Python function: explain Java array length and list append semantics.","sources":["python/functions.md"]},
+    {"id":"h12","language":"java","type":"misleading_overlap","question":"Java inheritance versus Python dict.get for missing keys.","sources":["java/inheritance.md"]},
+    {"id":"h13","language":"python","type":"ambiguous","question":"What does get do?","sources":["python/dictionaries.md"]},
+    {"id":"h14","language":"java","type":"ambiguous","question":"What is inherited?","sources":["java/inheritance.md"]},
+    {"id":"h15","language":"python","type":"out_of_knowledge","question":"How does Python's asyncio TaskGroup cancel child tasks?","sources":[]},
+    {"id":"h16","language":"java","type":"out_of_knowledge","question":"How do Java virtual threads interact with synchronized pinning?","sources":[]},
+    {"id":"h17","language":"python","type":"direct","question":"How can I avoid a KeyError when reading an optional key?","sources":["python/dictionaries.md"]},
+    {"id":"h18","language":"java","type":"direct","question":"What is the difference between an array and ArrayList?","sources":["java/arrays.md","java/collections.md"]}
+  ]
+}

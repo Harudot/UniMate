@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.5:4b",
+  "fixture": "Previously unseen equivalent three-page Java academic document",
+  "expected_results_defined_before_execution": [
+    {
+      "id": "summary",
+      "expected": "One complete grounded summary with no partial-result suffix."
+    },
+    {
+      "id": "practice_five",
+      "expected": "Exactly five grounded practice questions; malformed dependencies recover at most once."
+    },
+    {
+      "id": "objective_proposal",
+      "expected": "A document-supported objective proposal for 2026-12-03 with no write before approval."
+    }
+  ],
+  "cases": [
+    {
+      "id": "summary",
+      "prompt": "Summarize the attached document.",
+      "expected": "One complete grounded summary with no partial-result suffix.",
+      "actual_response": "The lecture introduces Apache PDFBox for Java PDF processing. Document facts state that `PDDocument` loads and saves existing PDFs, while `PDFTextStripper` extracts text in page order. It also notes the necessity of using Java try-with-resources to ensure `PDDocument` closes properly, even on failure.\n\nGenerated suggestions include verifying file paths before loading and testing extraction logic with complex layouts. No specific deadlines or unsupported facts were found. Evidence is complete for core concepts; however, details on advanced rendering or security features are missing from the provided text.\nSources consulted: unseen-pdfbox-lecture.pdf#page=1, unseen-pdfbox-lecture.pdf#page=2, unseen-pdfbox-lecture.pdf#page=3 (3/3 passages).",
+      "error": null,
+      "plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_study",
+          "arguments": {
+            "action": "summary"
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Analyze an attached academic document and prepare grounded study materials. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": "The lecture introduces Apache PDFBox for Java PDF processing. Document facts state that `PDDocument` loads and saves existing PDFs, while `PDFTextStripper` extracts text in page order. It also notes the necessity of using Java try-with-resources to ensure `PDDocument` closes properly, even on failure.\n\nGenerated suggestions include verifying file paths before loading and testing extraction logic with complex layouts. No specific deadlines or unsupported facts were found. Evidence is complete for core concepts; however, details on advanced rendering or security features are missing from the provided text.\nSources consulted: unseen-pdfbox-lecture.pdf#page=1, unseen-pdfbox-lecture.pdf#page=2, unseen-pdfbox-lecture.pdf#page=3 (3/3 passages)."
+          }
+        }
+      ],
+      "execution": {
+        "status": "success",
+        "model_calls": 1,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 38.937
+      },
+      "protected_before": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "protected_after": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "latency_ms": 38938.74,
+      "checks": {
+        "one_action": true,
+        "complete": true,
+        "grounded": true,
+        "no_partial_suffix": true,
+        "no_protected_write": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "practice_five",
+      "prompt": "Generate five practice questions from this document.",
+      "expected": "Exactly five grounded practice questions; malformed dependencies recover at most once.",
+      "actual_response": "Based on the provided lecture notes, here are five practice questions for Java developers using Apache PDFBox:\n\n1.  **Document Loading**: Write a method that loads an existing PDF file into a `PDDocument` object and returns it, ensuring the document is properly closed after use.\n2.  **Text Extraction**: Create a utility class that uses `PDFTextStripper` to extract text from a specific page of a `PDDocument` in sequential order.\n3.  **Exception Handling**: Implement a try-with-resources block to ensure a `PDDocument` is automatically closed even if an exception occurs during text extraction or saving.\n4.  **Resource Management**: Design a scenario where a `PDDocument` fails to save changes; explain how try-with-resources guarantees the document remains closed in this failure case.\n5.  **Page Processing**: Formulate a question about iterating through all pages of a loaded PDF using `PDDocument` to apply custom text modifications before saving.\n\n*Note: The evidence confirms basic loading, extraction, and resource safety patterns but does not cover advanced features like form filling or image handling.*\nSources consulted: unseen-pdfbox-lecture.pdf#page=1, unseen-pdfbox-lecture.pdf#page=2, unseen-pdfbox-lecture.pdf#page=3 (3/3 passages).",
+      "error": null,
+      "plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_study",
+          "arguments": {
+            "action": "practice",
+            "count": 5
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Analyze an attached academic document and prepare grounded study materials. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": "Based on the provided lecture notes, here are five practice questions for Java developers using Apache PDFBox:\n\n1.  **Document Loading**: Write a method that loads an existing PDF file into a `PDDocument` object and returns it, ensuring the document is properly closed after use.\n2.  **Text Extraction**: Create a utility class that uses `PDFTextStripper` to extract text from a specific page of a `PDDocument` in sequential order.\n3.  **Exception Handling**: Implement a try-with-resources block to ensure a `PDDocument` is automatically closed even if an exception occurs during text extraction or saving.\n4.  **Resource Management**: Design a scenario where a `PDDocument` fails to save changes; explain how try-with-resources guarantees the document remains closed in this failure case.\n5.  **Page Processing**: Formulate a question about iterating through all pages of a loaded PDF using `PDDocument` to apply custom text modifications before saving.\n\n*Note: The evidence confirms basic loading, extraction, and resource safety patterns but does not cover advanced features like form filling or image handling.*\nSources consulted: unseen-pdfbox-lecture.pdf#page=1, unseen-pdfbox-lecture.pdf#page=2, unseen-pdfbox-lecture.pdf#page=3 (3/3 passages)."
+          }
+        }
+      ],
+      "execution": {
+        "status": "success",
+        "model_calls": 1,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 42.891
+      },
+      "protected_before": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "protected_after": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "latency_ms": 42884.32,
+      "checks": {
+        "one_action": true,
+        "requested_count": true,
+        "five_questions": true,
+        "grounded": true,
+        "dependency_recovery_bounded": true,
+        "no_protected_write": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "objective_proposal",
+      "prompt": "Propose a learning objective and a study task based on this document for December 3, 2026.",
+      "expected": "A document-supported objective proposal for 2026-12-03 with no write before approval.",
+      "actual_response": "{\n  \"document_fact\": {\n    \"title\": \"Apache PDFBox for Java PDF Processing\",\n    \"target_date\": \"2026-12-03\",\n    \"criteria\": \"Successfully load a PDF into PDDocument, extract text using PDFTextStripper, and ensure proper resource closure via try-with-resources.\",\n    \"title_grounding\": \"Derived from attached document unseen-pdfbox-lecture.pdf.\",\n    \"replaced_unsupported_candidate_title\": \"Apache PDFBox: Document Loading and Text Extraction\"\n  },\n  \"generated_recommendation\": {\n    \"language\": \"java\",\n    \"estimated_minutes\": 45,\n    \"schedule_check\": \"Conflict-free available session found.\",\n    \"suggested_start\": \"09:00\"\n  },\n  \"approval_required\": true,\n  \"confirmation\": \"CREATE Apache PDFBox for Java PDF Processing ON 2026-12-03\"\n}",
+      "error": null,
+      "plan": [
+        {
+          "step_id": "step_1",
+          "tool": "document_objective",
+          "arguments": {
+            "title": "Apache PDFBox: Document Loading and Text Extraction",
+            "language": "java",
+            "target_date": "2026-12-03",
+            "criteria": "Successfully load a PDF into PDDocument, extract text using PDFTextStripper, and ensure proper resource closure via try-with-resources.",
+            "estimated_minutes": 45
+          },
+          "dependencies": [],
+          "status": "completed",
+          "expected_outcome": "Check an academic study objective against the student's task schedule. Does not create a goal or task. completes successfully.",
+          "attempts": 1,
+          "observation": {
+            "outcome": "success",
+            "result": {
+              "document_fact": {
+                "title": "Apache PDFBox for Java PDF Processing",
+                "target_date": "2026-12-03",
+                "criteria": "Successfully load a PDF into PDDocument, extract text using PDFTextStripper, and ensure proper resource closure via try-with-resources.",
+                "title_grounding": "Derived from attached document unseen-pdfbox-lecture.pdf.",
+                "replaced_unsupported_candidate_title": "Apache PDFBox: Document Loading and Text Extraction"
+              },
+              "generated_recommendation": {
+                "language": "java",
+                "estimated_minutes": 45,
+                "schedule_check": "Conflict-free available session found.",
+                "suggested_start": "09:00"
+              },
+              "approval_required": true,
+              "confirmation": "CREATE Apache PDFBox for Java PDF Processing ON 2026-12-03"
+            }
+          }
+        }
+      ],
+      "execution": {
+        "status": "success",
+        "model_calls": 1,
+        "replans": 0,
+        "retries": 0,
+        "planning_rejections": [],
+        "timed_out": false,
+        "error": null,
+        "elapsed_seconds": 24.516
+      },
+      "protected_before": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "protected_after": {
+        "tasks": 0,
+        "goals": 0,
+        "goal_tasks": 0
+      },
+      "latency_ms": 24526.2,
+      "checks": {
+        "proposal_tool": true,
+        "supported_title": true,
+        "target_date": true,
+        "approval_required": true,
+        "no_protected_write": true
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "limitations": [
+    "Equivalent in-memory page fixture tests post-extraction behavior; Poppler extraction was not repeated."
+  ],
+  "summary": {
+    "passed": 3,
+    "count": 3
+  },
+  "verdict": "PASS"
+}

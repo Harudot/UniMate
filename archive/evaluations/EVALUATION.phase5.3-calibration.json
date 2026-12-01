@@ -1,0 +1,334 @@
+{
+  "method": "Midpoint between maximum negative and minimum positive top score when separated; otherwise minimum positive. Uses tuning positives and separate calibration negatives only.",
+  "calibration": {
+    "threshold": 0.48501244411174665,
+    "positive_count": 18,
+    "negative_count": 10,
+    "true_accept": 18,
+    "false_reject": 0,
+    "true_reject": 10,
+    "false_accept": 0,
+    "min_positive": 0.506872577700046,
+    "max_negative": 0.4631523105234473
+  },
+  "rows": [
+    {
+      "id": "t01",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#1",
+      "top_score": 0.7040534979426365,
+      "top_dense": 0.6209765748657134,
+      "top_lexical": 0.6923076923076923
+    },
+    {
+      "id": "t02",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/arrays.md"
+      ],
+      "top_source": "java/arrays.md#1",
+      "top_score": 0.68757341494095,
+      "top_dense": 0.62757341494095,
+      "top_lexical": 0.5
+    },
+    {
+      "id": "t03",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/functions.md"
+      ],
+      "top_source": "python/functions.md#1",
+      "top_score": 0.5401851778860445,
+      "top_dense": 0.48875660645747304,
+      "top_lexical": 0.42857142857142855
+    },
+    {
+      "id": "t04",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/exceptions.md"
+      ],
+      "top_source": "java/exceptions.md#1",
+      "top_score": 0.6906763228925996,
+      "top_dense": 0.6306763228925996,
+      "top_lexical": 0.5
+    },
+    {
+      "id": "t05",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/dictionaries.md"
+      ],
+      "top_source": "python/dictionaries.md#1",
+      "top_score": 0.6831179723033821,
+      "top_dense": 0.6431179723033821,
+      "top_lexical": 0.3333333333333333
+    },
+    {
+      "id": "t06",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/inheritance.md"
+      ],
+      "top_source": "java/inheritance.md#1",
+      "top_score": 0.7676884213455052,
+      "top_dense": 0.7162598499169338,
+      "top_lexical": 0.42857142857142855
+    },
+    {
+      "id": "t07",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#1",
+      "top_score": 0.5845714711857259,
+      "top_dense": 0.5312381378523926,
+      "top_lexical": 0.4444444444444444
+    },
+    {
+      "id": "t07",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6863235509399177,
+      "top_dense": 0.6329902176065844,
+      "top_lexical": 0.4444444444444444
+    },
+    {
+      "id": "t08",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/arrays.md"
+      ],
+      "top_source": "java/arrays.md#1",
+      "top_score": 0.6144946133743858,
+      "top_dense": 0.5708582497380222,
+      "top_lexical": 0.36363636363636365
+    },
+    {
+      "id": "t09",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/functions.md"
+      ],
+      "top_source": "python/functions.md#1",
+      "top_score": 0.5473029078103375,
+      "top_dense": 0.4993029078103375,
+      "top_lexical": 0.4
+    },
+    {
+      "id": "t10",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md",
+        "java/arrays.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.7464824313419757,
+      "top_dense": 0.679815764675309,
+      "top_lexical": 0.5555555555555556
+    },
+    {
+      "id": "t11",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#1",
+      "top_score": 0.506872577700046,
+      "top_dense": 0.4607187315461999,
+      "top_lexical": 0.38461538461538464
+    },
+    {
+      "id": "t12",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md",
+        "java/arrays.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.5356366431158346,
+      "top_dense": 0.48763664311583454,
+      "top_lexical": 0.4
+    },
+    {
+      "id": "t13",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/dictionaries.md"
+      ],
+      "top_source": "python/dictionaries.md#1",
+      "top_score": 0.6855920901200516,
+      "top_dense": 0.6025151670431286,
+      "top_lexical": 0.6923076923076923
+    },
+    {
+      "id": "t14",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/inheritance.md"
+      ],
+      "top_source": "java/inheritance.md#2",
+      "top_score": 0.6996993638870809,
+      "top_dense": 0.6139850781727951,
+      "top_lexical": 0.7142857142857143
+    },
+    {
+      "id": "t15",
+      "language": "python",
+      "relevant": true,
+      "expected": [
+        "python/lists.md"
+      ],
+      "top_source": "python/lists.md#1",
+      "top_score": 0.5833096703994535,
+      "top_dense": 0.5383096703994534,
+      "top_lexical": 0.375
+    },
+    {
+      "id": "t15",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6751059923756636,
+      "top_dense": 0.6001059923756636,
+      "top_lexical": 0.625
+    },
+    {
+      "id": "t16",
+      "language": "java",
+      "relevant": true,
+      "expected": [
+        "java/collections.md"
+      ],
+      "top_source": "java/collections.md#1",
+      "top_score": 0.6937848994489951,
+      "top_dense": 0.6137848994489952,
+      "top_lexical": 0.6666666666666666
+    },
+    {
+      "id": "t17",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/learning-path.md#2",
+      "top_score": 0.2361133340375441,
+      "top_dense": 0.22278000070421075,
+      "top_lexical": 0.1111111111111111
+    },
+    {
+      "id": "t18",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/learning-path.md#3",
+      "top_score": 0.2858314599828423,
+      "top_dense": 0.272498126649509,
+      "top_lexical": 0.1111111111111111
+    },
+    {
+      "id": "n01",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/learning-path.md#2",
+      "top_score": 0.2510328135234259,
+      "top_dense": 0.23388995638056875,
+      "top_lexical": 0.14285714285714285
+    },
+    {
+      "id": "n02",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/learning-path.md#1",
+      "top_score": 0.3188628908070317,
+      "top_dense": 0.30386289080703166,
+      "top_lexical": 0.125
+    },
+    {
+      "id": "n03",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/lists.md#1",
+      "top_score": 0.24926429771578765,
+      "top_dense": 0.24926429771578765,
+      "top_lexical": 0.0
+    },
+    {
+      "id": "n04",
+      "language": "python",
+      "relevant": false,
+      "expected": [],
+      "top_source": "python/learning-path.md#1",
+      "top_score": 0.29997858629524254,
+      "top_dense": 0.29997858629524254,
+      "top_lexical": 0.0
+    },
+    {
+      "id": "n05",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/learning-path.md#3",
+      "top_score": 0.28000109568522574,
+      "top_dense": 0.2628582385423686,
+      "top_lexical": 0.14285714285714285
+    },
+    {
+      "id": "n06",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/learning-path.md#2",
+      "top_score": 0.29656486747865035,
+      "top_dense": 0.25656486747865037,
+      "top_lexical": 0.3333333333333333
+    },
+    {
+      "id": "n07",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/exceptions.md#1",
+      "top_score": 0.4627355320604022,
+      "top_dense": 0.43273553206040216,
+      "top_lexical": 0.25
+    },
+    {
+      "id": "n08",
+      "language": "java",
+      "relevant": false,
+      "expected": [],
+      "top_source": "java/inheritance.md#1",
+      "top_score": 0.4631523105234473,
+      "top_dense": 0.4631523105234473,
+      "top_lexical": 0.0
+    }
+  ]
+}

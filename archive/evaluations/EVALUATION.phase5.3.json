@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "embedding_model": "qwen3-embedding:4b",
+  "dataset_sha256": "970ff10923e056b38cdd19cbd3fbf9fae09560ba7b71b2b60123a6446ef13571",
+  "corpus": {
+    "documents": 9,
+    "updated": 9,
+    "removed": 0,
+    "chunks": 13,
+    "sha256": "fc3130d25d46100db78d9cb0feabed1acfb9c2c875b541cf47dfc4a699b7d33e"
+  },
+  "method": "Per-language production retrieval; comparison results merged round-robin, Python then Java, deduplicated by source path.",
+  "relevance_threshold": 0.48501244411174665,
+  "tuning": {
+    "raw_metrics": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    },
+    "metrics": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    },
+    "errors": {
+      "false_rejection_count": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_count": 0,
+      "false_acceptance_rate": 0.0
+    },
+    "out_of_knowledge": {
+      "count": 2,
+      "raw_retrieved_any": 2,
+      "retrieved_any": 0,
+      "rejected": 2
+    },
+    "comparison": {
+      "count": 2,
+      "all_expected_at_5": 2,
+      "expected_source_coverage_at_5": 1.0
+    },
+    "latency_ms": {
+      "median": 387.13,
+      "p95": 729.99
+    },
+    "cases": [
+      {
+        "id": "t01",
+        "expected": [
+          "python/lists.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "python/learning-path.md",
+          "python/dictionaries.md",
+          "python/functions.md"
+        ],
+        "ranked": [
+          "python/lists.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.7040534979426365
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 337.29
+      },
+      {
+        "id": "t02",
+        "expected": [
+          "java/arrays.md"
+        ],
+        "raw_ranked": [
+          "java/arrays.md",
+          "java/collections.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.68757341494095
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 343.96
+      },
+      {
+        "id": "t03",
+        "expected": [
+          "python/functions.md"
+        ],
+        "raw_ranked": [
+          "python/functions.md",
+          "python/learning-path.md",
+          "python/dictionaries.md",
+          "python/lists.md"
+        ],
+        "ranked": [
+          "python/functions.md"
+        ],
+        "top_scores": [
+          0.5401851778860445
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 358.21
+      },
+      {
+        "id": "t04",
+        "expected": [
+          "java/exceptions.md"
+        ],
+        "raw_ranked": [
+          "java/exceptions.md",
+          "java/arrays.md",
+          "java/learning-path.md",
+          "java/collections.md"
+        ],
+        "ranked": [
+          "java/exceptions.md"
+        ],
+        "top_scores": [
+          0.6906763228925996
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 328.45
+      },
+      {
+        "id": "t05",
+        "expected": [
+          "python/dictionaries.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md"
+        ],
+        "ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.6831179723033821
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 357.74
+      },
+      {
+        "id": "t06",
+        "expected": [
+          "java/inheritance.md"
+        ],
+        "raw_ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/inheritance.md"
+        ],
+        "top_scores": [
+          0.7676884213455052
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 360.01
+      },
+      {
+        "id": "t07",
+        "expected": [
+          "python/lists.md",
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "java/collections.md",
+          "python/learning-path.md",
+          "java/learning-path.md",
+          "python/dictionaries.md",
+          "java/arrays.md",
+          "python/functions.md",
+          "java/exceptions.md"
+        ],
+        "ranked": [
+          "python/lists.md",
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.5845714711857259,
+          0.6863235509399177
+        ],
+        "languages": [
+          "python",
+          "java"
+        ],
+        "retrieval_calls": 2,
+        "expected_found_at_5": 2,
+        "latency_ms": 729.99
+      },
+      {
+        "id": "t08",
+        "expected": [
+          "java/arrays.md"
+        ],
+        "raw_ranked": [
+          "java/arrays.md",
+          "java/collections.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.6144946133743858
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 344.7
+      },
+      {
+        "id": "t09",
+        "expected": [
+          "python/functions.md"
+        ],
+        "raw_ranked": [
+          "python/functions.md",
+          "python/learning-path.md",
+          "python/dictionaries.md",
+          "python/lists.md"
+        ],
+        "ranked": [
+          "python/functions.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.5473029078103375
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 422.8
+      },
+      {
+        "id": "t10",
+        "expected": [
+          "java/collections.md",
+          "java/arrays.md"
+        ],
+        "raw_ranked": [
+          "java/collections.md",
+          "java/arrays.md",
+          "java/learning-path.md",
+          "java/exceptions.md"
+        ],
+        "ranked": [
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.7464824313419757
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 390.34
+      },
+      {
+        "id": "t11",
+        "expected": [
+          "python/lists.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [
+          "python/lists.md"
+        ],
+        "top_scores": [
+          0.506872577700046
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 417.99
+      },
+      {
+        "id": "t12",
+        "expected": [
+          "java/collections.md",
+          "java/arrays.md"
+        ],
+        "raw_ranked": [
+          "java/collections.md",
+          "java/arrays.md",
+          "java/learning-path.md",
+          "java/inheritance.md"
+        ],
+        "ranked": [
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.5356366431158346
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 383.92
+      },
+      {
+        "id": "t13",
+        "expected": [
+          "python/dictionaries.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md"
+        ],
+        "ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.6855920901200516
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 407.32
+      },
+      {
+        "id": "t14",
+        "expected": [
+          "java/inheritance.md"
+        ],
+        "raw_ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md",
+          "java/exceptions.md"
+        ],
+        "ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md"
+        ],
+        "top_scores": [
+          0.6996993638870809
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 383.43
+      },
+      {
+        "id": "t15",
+        "expected": [
+          "python/lists.md",
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "java/collections.md",
+          "python/learning-path.md",
+          "java/learning-path.md",
+          "python/functions.md",
+          "java/arrays.md",
+          "python/dictionaries.md",
+          "java/exceptions.md"
+        ],
+        "ranked": [
+          "python/lists.md",
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.5833096703994535,
+          0.6751059923756636
+        ],
+        "languages": [
+          "python",
+          "java"
+        ],
+        "retrieval_calls": 2,
+        "expected_found_at_5": 2,
+        "latency_ms": 822.76
+      },
+      {
+        "id": "t16",
+        "expected": [
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "java/collections.md",
+          "java/learning-path.md",
+          "java/arrays.md"
+        ],
+        "ranked": [
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.6937848994489951
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 422.63
+      },
+      {
+        "id": "t17",
+        "expected": [],
+        "raw_ranked": [
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.2361133340375441
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 429.0
+      },
+      {
+        "id": "t18",
+        "expected": [],
+        "raw_ranked": [
+          "java/learning-path.md",
+          "java/collections.md",
+          "java/exceptions.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.2858314599828423
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 431.14
+      }
+    ]
+  },
+  "held_out": {
+    "raw_metrics": {
+      "hit@1": 0.875,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.9270833333333334
+    },
+    "metrics": {
+      "hit@1": 0.6875,
+      "hit@3": 0.6875,
+      "hit@5": 0.6875,
+      "mrr": 0.6875
+    },
+    "errors": {
+      "false_rejection_count": 4,
+      "false_rejection_rate": 0.25,
+      "false_acceptance_count": 0,
+      "false_acceptance_rate": 0.0
+    },
+    "out_of_knowledge": {
+      "count": 2,
+      "raw_retrieved_any": 2,
+      "retrieved_any": 0,
+      "rejected": 2
+    },
+    "comparison": {
+      "count": 2,
+      "all_expected_at_5": 0,
+      "expected_source_coverage_at_5": 0.0
+    },
+    "latency_ms": {
+      "median": 417.77,
+      "p95": 803.94
+    },
+    "cases": [
+      {
+        "id": "h01",
+        "expected": [
+          "python/lists.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "python/learning-path.md",
+          "python/dictionaries.md",
+          "python/functions.md"
+        ],
+        "ranked": [
+          "python/lists.md"
+        ],
+        "top_scores": [
+          0.5828981596737366
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 455.65
+      },
+      {
+        "id": "h02",
+        "expected": [
+          "java/arrays.md"
+        ],
+        "raw_ranked": [
+          "java/arrays.md",
+          "java/collections.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "top_scores": [
+          0.5869605896398025
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 420.6
+      },
+      {
+        "id": "h03",
+        "expected": [
+          "python/functions.md"
+        ],
+        "raw_ranked": [
+          "python/functions.md",
+          "python/learning-path.md",
+          "python/lists.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [
+          "python/functions.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.5360466548127052
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 380.17
+      },
+      {
+        "id": "h04",
+        "expected": [
+          "java/exceptions.md"
+        ],
+        "raw_ranked": [
+          "java/exceptions.md",
+          "java/learning-path.md",
+          "java/arrays.md",
+          "java/inheritance.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.47561020045917946
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 397.04
+      },
+      {
+        "id": "h05",
+        "expected": [
+          "python/dictionaries.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md"
+        ],
+        "ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.6720372816615678
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 403.13
+      },
+      {
+        "id": "h06",
+        "expected": [
+          "java/inheritance.md"
+        ],
+        "raw_ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md"
+        ],
+        "top_scores": [
+          0.7143768228824661
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 414.94
+      },
+      {
+        "id": "h07",
+        "expected": [
+          "python/dictionaries.md",
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "java/arrays.md",
+          "python/learning-path.md",
+          "java/collections.md",
+          "python/lists.md",
+          "java/learning-path.md",
+          "python/functions.md",
+          "java/inheritance.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.6485273238594963,
+          0.29192658055568194
+        ],
+        "languages": [
+          "python",
+          "java"
+        ],
+        "retrieval_calls": 2,
+        "expected_found_at_5": 0,
+        "latency_ms": 803.94
+      },
+      {
+        "id": "h08",
+        "expected": [
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "java/collections.md",
+          "python/learning-path.md",
+          "java/arrays.md",
+          "python/dictionaries.md",
+          "java/learning-path.md",
+          "python/functions.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.2232628922731873,
+          0.6739865351210688
+        ],
+        "languages": [
+          "python",
+          "java"
+        ],
+        "retrieval_calls": 2,
+        "expected_found_at_5": 0,
+        "latency_ms": 821.63
+      },
+      {
+        "id": "h09",
+        "expected": [
+          "python/functions.md"
+        ],
+        "raw_ranked": [
+          "python/functions.md",
+          "python/learning-path.md",
+          "python/lists.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [
+          "python/functions.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.5586238276306781
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 413.36
+      },
+      {
+        "id": "h10",
+        "expected": [
+          "java/exceptions.md"
+        ],
+        "raw_ranked": [
+          "java/exceptions.md",
+          "java/learning-path.md",
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "ranked": [
+          "java/exceptions.md"
+        ],
+        "top_scores": [
+          0.514696217567784
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 423.02
+      },
+      {
+        "id": "h11",
+        "expected": [
+          "python/functions.md"
+        ],
+        "raw_ranked": [
+          "python/lists.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [
+          "python/lists.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.5971380877223983
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 437.21
+      },
+      {
+        "id": "h12",
+        "expected": [
+          "java/inheritance.md"
+        ],
+        "raw_ranked": [
+          "java/inheritance.md",
+          "java/exceptions.md",
+          "java/learning-path.md",
+          "java/collections.md"
+        ],
+        "ranked": [
+          "java/inheritance.md"
+        ],
+        "top_scores": [
+          0.49620119569404236
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 406.98
+      },
+      {
+        "id": "h13",
+        "expected": [
+          "python/dictionaries.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.43932671557109493
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 403.41
+      },
+      {
+        "id": "h14",
+        "expected": [
+          "java/inheritance.md"
+        ],
+        "raw_ranked": [
+          "java/inheritance.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/inheritance.md"
+        ],
+        "top_scores": [
+          0.7271286819859891
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 390.42
+      },
+      {
+        "id": "h15",
+        "expected": [],
+        "raw_ranked": [
+          "python/learning-path.md",
+          "python/functions.md",
+          "python/lists.md",
+          "python/dictionaries.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.23530078110233088
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 428.58
+      },
+      {
+        "id": "h16",
+        "expected": [],
+        "raw_ranked": [
+          "java/learning-path.md",
+          "java/exceptions.md",
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "ranked": [],
+        "top_scores": [
+          0.2908547093420366
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 0,
+        "latency_ms": 428.82
+      },
+      {
+        "id": "h17",
+        "expected": [
+          "python/dictionaries.md"
+        ],
+        "raw_ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md",
+          "python/lists.md",
+          "python/functions.md"
+        ],
+        "ranked": [
+          "python/dictionaries.md",
+          "python/learning-path.md"
+        ],
+        "top_scores": [
+          0.627867803691191
+        ],
+        "languages": [
+          "python"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 1,
+        "latency_ms": 441.32
+      },
+      {
+        "id": "h18",
+        "expected": [
+          "java/arrays.md",
+          "java/collections.md"
+        ],
+        "raw_ranked": [
+          "java/collections.md",
+          "java/arrays.md",
+          "java/learning-path.md"
+        ],
+        "ranked": [
+          "java/collections.md",
+          "java/arrays.md"
+        ],
+        "top_scores": [
+          0.774188534901218
+        ],
+        "languages": [
+          "java"
+        ],
+        "retrieval_calls": 1,
+        "expected_found_at_5": 2,
+        "latency_ms": 412.94
+      }
+    ]
+  }
+}

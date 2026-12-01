@@ -1,0 +1,24 @@
+services:
+  unimate:
+    image: ${UNIMATE_IMAGE:-unimate:local}
+    build: .
+    stdin_open: true
+    tty: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=64m,mode=1777,uid=10001,gid=10001,noexec,nosuid,nodev
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      UNIMATE_MODEL: ${UNIMATE_MODEL:-qwen3.5:4b}
+      UNIMATE_EMBEDDING: ${UNIMATE_EMBEDDING:-qwen3-embedding:4b}
+      UNIMATE_TIMEOUT: ${UNIMATE_TIMEOUT:-240}
+      UNIMATE_CONTEXT_LENGTH: ${UNIMATE_CONTEXT_LENGTH:-8192}
+      TZ: ${TZ:-Asia/Ulaanbaatar}
+    volumes:
+      - unimate-data:/data
+volumes:
+  unimate-data:

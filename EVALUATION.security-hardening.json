@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "status": "PARTIAL",
+  "date": "2026-11-30",
+  "evidence_sources": {
+    "baseline_and_runtime_controls": "user-reported Docker verification",
+    "candidate_scan": "archived Docker Scout Markdown and SARIF reports",
+    "offline_regression": "agent-executed host test"
+  },
+  "baseline": {
+    "image_digest": "6cce4a788b76",
+    "base_image": "python:3.12-slim",
+    "packages": 244,
+    "vulnerable_packages": 32,
+    "vulnerabilities": {
+      "total": 110,
+      "critical": 0,
+      "high": 4,
+      "medium": 11,
+      "low": 93,
+      "unspecified": 2,
+      "fixable": 8
+    }
+  },
+  "candidate": {
+    "image": "unimate-v2-security-candidate:latest",
+    "digest": "sha256:76dae5e6c256a71b982861e6dc1f0f4572327a80a2e37c44d4539dae6732af93",
+    "packages": 243,
+    "size_mb": 64,
+    "vulnerabilities": {
+      "total": 102,
+      "critical": 0,
+      "high": 4,
+      "medium": 6,
+      "low": 92,
+      "unspecified": 0,
+      "fixable": 0
+    },
+    "high_findings": [
+      "CVE-2026-137992 (expat, unfixed)",
+      "CVE-2026-118370 (expat, unfixed)",
+      "CVE-2026-117610 (expat, unfixed)",
+      "CVE-2026-107705 (poppler, unfixed)"
+    ],
+    "reports": [
+      "archive/evaluations/scout-security-after.md",
+      "archive/evaluations/scout-security-after.sarif.json",
+      "archive/evaluations/scout-security-fixable.md",
+      "archive/evaluations/scout-security-high-critical.md"
+    ]
+  },
+  "controls": {
+    "debian_updates_during_build": true,
+    "production_pip_removed": true,
+    "numeric_runtime_identity": "10001:10001",
+    "no_new_privileges": true,
+    "capabilities_dropped": "ALL",
+    "read_only_root": true,
+    "writable_paths": [
+      "/data named volume",
+      "/tmp 64 MiB noexec,nosuid,nodev tmpfs",
+      "explicit attachment/restore mounts"
+    ],
+    "pdf_extraction_preserved": true,
+    "attachment_limits": {
+      "bytes": 2000000,
+      "extracted_characters": 250000,
+      "pdf_timeout_seconds": 20
+    },
+    "runtime_controls_verified": true
+  },
+  "targeted_updates": {
+    "shadow": {
+      "installed_version": "1:4.17.4-2+deb13u1",
+      "targeted_cve": "CVE-2026-135901",
+      "targeted_cve_reported_after": false,
+      "residual": "one unrelated Low finding remains"
+    },
+    "libzstd": {
+      "targeted_cve": "CVE-2026-124851",
+      "targeted_cve_reported_after": false
+    }
+  },
+  "verified": {
+    "compose_config": "PASS",
+    "offline_regression": {
+      "command": "python -B -m unittest discover -q",
+      "passed": 143,
+      "total": 143
+    },
+    "candidate_build_and_scan": "PASS",
+    "fixable_scan": "0 findings",
+    "runtime_security_controls": "PASS"
+  },
+  "not_fully_verified": [
+    "complete hardened six-skill functional acceptance",
+    "hardened real-PDF acceptance",
+    "hardened approval and scheduling acceptance",
+    "hardened restart persistence",
+    "hardened backup and isolated restore"
+  ],
+  "verdict": "Security findings were reduced and runtime controls were verified, but full hardened functional acceptance remains incomplete. This is not a zero-vulnerability or production-security claim."
+}

@@ -1,0 +1,5 @@
+# Interactive terminal presentation. Pinned for reproducible Docker builds.
+rich==15.0.0
+
+# Python's zoneinfo uses the system IANA database on Linux.
+tzdata; sys_platform == "win32"

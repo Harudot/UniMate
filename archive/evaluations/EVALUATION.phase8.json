@@ -1,0 +1,215 @@
+{
+  "model": "qwen3.5:4b",
+  "isolated_data": true,
+  "offline_regression": {"command": "python -B -m unittest discover -q", "status": "PASS", "passed": 90, "duration_seconds": 4.056},
+  "docker_acceptance": {"status": "BLOCKED_IN_SANDBOX", "command": "docker compose -p unimate-phase8-acceptance build unimate",
+    "error": "Access is denied opening C:\\Users\\batba\\.docker\\config.json and C:\\Users\\batba\\.docker\\buildx\\instances.",
+    "required_manual_commands": ["docker compose -p unimate-phase8-acceptance build unimate",
+      "docker compose -p unimate-phase8-acceptance run --rm unimate doctor",
+      "docker compose -p unimate-phase8-acceptance run --rm unimate ask \"Analyze my Java developer skill gaps.\"",
+      "docker compose -p unimate-phase8-acceptance run --rm unimate ask \"Show a Java developer roadmap with project recommendations.\""],
+    "runtime_claimed": false},
+  "expected_before_execution": {
+    "target": "Java Developer",
+    "java.types": "demonstrated",
+    "java.inheritance": "not_yet_demonstrated",
+    "prerequisite_order": [
+      "java.types",
+      "java.classes",
+      "java.inheritance"
+    ],
+    "hours": 5,
+    "project": "Build a tested command-line Java application.",
+    "empty": "insufficient_evidence",
+    "unsupported": "Supported career roles",
+    "proposal": "CREATE",
+    "records_after_proposal": 0,
+    "approval": "approved once; duplicate reuses existing records"
+  },
+  "cases": [
+    {
+      "id": "career_target",
+      "prompt": "I want to become a Java developer. Show my career roadmap.",
+      "actual_response": "{\n  \"recorded_facts\": {\n    \"role\": \"Java Developer\",\n    \"profile\": {\n      \"preferred_language\": \"java\",\n      \"programming_experience\": \"beginner\",\n      \"career_goals\": [\n        \"Java developer\"\n      ],\n      \"available_study_hours\": 5\n    },\n    \"existing_career_goals\": [],\n    \"competency_states\": {\n      \"java.types\": \"demonstrated\",\n      \"java.classes\": \"insufficient_evidence\",\n      \"java.generics\": \"insufficient_evidence\",\n      \"java.inheritance\": \"not_yet_demonstrated\",\n      \"java.polymorphism\": \"insufficient_evidence\",\n      \"java.generic_methods\": \"insufficient_evidence\"\n    },\n    \"analytics_evidence\": {\n      \"assessment_count\": 5,\n      \"topics_with_assessment\": 2\n    }\n  },\n  \"recommendations\": {\n    \"stages\": [\n      {\n        \"stage\": \"foundation\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.classes\",\n            \"title\": \"Java classes and objects\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [],\n            \"practice\": \"Sketch a Dog class with a name and explain how creating two objects can give them different names.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"programming\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.inheritance\",\n            \"title\": \"Java inheritance\",\n            \"status\": \"not_yet_demonstrated\",\n            \"prerequisites\": [\n              \"java.classes\"\n            ],\n            \"practice\": \"Sketch Animal and Dog so Dog inherits from Animal. Explain which class is the superclass and how Dog can customize an inherited method.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"intermediate\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.polymorphism\",\n            \"title\": \"Java polymorphism\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\",\n              \"java.inheritance\"\n            ],\n            \"practice\": \"Explain how a variable of type Animal can invoke Dog's implementation of speak.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"advanced\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.generics\",\n            \"title\": \"Java generics\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\"\n            ],\n            \"practice\": \"Explain why a List<Integer> is not a List<Number> and suggest a reference type that reads elements as Number.\"\n          },\n          {\n            \"topic\": \"java.generic_methods\",\n            \"title\": \"Java bounded generic methods\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\",\n              \"java.generics\",\n              \"java.inheritance\",\n              \"java.polymorphism\"\n            ],\n            \"practice\": \"Sketch a method that accepts a subtype of Number and explain what the bound lets it do.\"\n          }\n        ]\n      }\n    ],\n    \"projects\": [\n      \"Build a tested command-line Java application.\",\n      \"Explain object-oriented and type-safety choices in a project README.\"\n    ],\n    \"milestones\": [\n      \"Complete a recorded learning assessment for Java classes and objects and review its result.\",\n      \"Complete a recorded learning assessment for Java generics and review its result.\",\n      \"Complete a recorded learning assessment for Java inheritance and review its result.\",\n      \"Complete a recorded learning assessment for Java polymorphism and review its result.\",\n      \"Complete a recorded learning assessment for Java bounded generic methods and review its result.\"\n    ]\n  },\n  \"available_study_hours_per_week\": 5,\n  \"time_guidance\": \"Fit these stages within the recorded 5 weekly hours; duration is not estimated.\",\n  \"technical_scope_note\": \"Curriculum exercises use UniMate's Python and Java knowledge scope. Other role competencies are general project suggestions, not sourced technical claims.\",\n  \"writes_records\": false\n}"
+    },
+    {
+      "id": "skill_gap",
+      "prompt": "Analyze my skill gaps for Java developer.",
+      "actual_response": "{\n  \"role\": \"Java Developer\",\n  \"mapping_kind\": \"Curated UniMate competency map; not live employer or hiring-market data.\",\n  \"languages\": [\n    \"java\"\n  ],\n  \"profile_evidence\": {\n    \"preferred_language\": \"java\",\n    \"programming_experience\": \"beginner\",\n    \"career_goals\": [\n      \"Java developer\"\n    ],\n    \"available_study_hours\": 5\n  },\n  \"competencies\": [\n    {\n      \"id\": \"java.types\",\n      \"title\": \"Java types\",\n      \"stage\": \"foundation\",\n      \"prerequisites\": [],\n      \"state\": \"demonstrated\",\n      \"evidence\": \"Recorded skill assessment mastery or completed-topic evidence.\"\n    },\n    {\n      \"id\": \"java.classes\",\n      \"title\": \"Java classes and objects\",\n      \"stage\": \"foundation\",\n      \"prerequisites\": [\n        \"java.types\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"java.inheritance\",\n      \"title\": \"Java inheritance\",\n      \"stage\": \"programming\",\n      \"prerequisites\": [\n        \"java.types\",\n        \"java.classes\"\n      ],\n      \"state\": \"not_yet_demonstrated\",\n      \"evidence\": \"Repeated skill assessments currently show a weakness.\"\n    },\n    {\n      \"id\": \"java.polymorphism\",\n      \"title\": \"Java polymorphism\",\n      \"stage\": \"intermediate\",\n      \"prerequisites\": [\n        \"java.types\",\n        \"java.classes\",\n        \"java.inheritance\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"java.generics\",\n      \"title\": \"Java generics\",\n      \"stage\": \"advanced\",\n      \"prerequisites\": [\n        \"java.types\",\n        \"java.classes\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"java.generic_methods\",\n      \"title\": \"Java bounded generic methods\",\n      \"stage\": \"advanced\",\n      \"prerequisites\": [\n        \"java.types\",\n        \"java.classes\",\n        \"java.generics\",\n        \"java.inheritance\",\n        \"java.polymorphism\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    }\n  ],\n  \"state_counts\": {\n    \"demonstrated\": 1,\n    \"developing\": 0,\n    \"not_yet_demonstrated\": 1,\n    \"insufficient_evidence\": 4\n  },\n  \"milestones\": [\n    \"Build a tested command-line Java application.\",\n    \"Explain object-oriented and type-safety choices in a project README.\"\n  ],\n  \"recorded_career_goals\": [],\n  \"analytics_evidence\": {\n    \"assessment_count\": 5,\n    \"topics_with_assessment\": 2\n  },\n  \"interpretation\": \"Missing records are insufficient evidence, not proof that the student lacks a skill.\"\n}\n\nRemaining action could not finish: Ollama /api/chat failed (HTTP 400). Check model availability and context size."
+    },
+    {
+      "id": "roadmap_projects",
+      "prompt": "Create a Java developer learning roadmap with project recommendations.",
+      "actual_response": "{\n  \"recorded_facts\": {\n    \"role\": \"Java Developer\",\n    \"profile\": {\n      \"preferred_language\": \"java\",\n      \"programming_experience\": \"beginner\",\n      \"career_goals\": [\n        \"Java developer\"\n      ],\n      \"available_study_hours\": 5\n    },\n    \"existing_career_goals\": [],\n    \"competency_states\": {\n      \"java.types\": \"demonstrated\",\n      \"java.classes\": \"insufficient_evidence\",\n      \"java.generics\": \"insufficient_evidence\",\n      \"java.inheritance\": \"not_yet_demonstrated\",\n      \"java.polymorphism\": \"insufficient_evidence\",\n      \"java.generic_methods\": \"insufficient_evidence\"\n    },\n    \"analytics_evidence\": {\n      \"assessment_count\": 5,\n      \"topics_with_assessment\": 2\n    }\n  },\n  \"recommendations\": {\n    \"stages\": [\n      {\n        \"stage\": \"foundation\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.classes\",\n            \"title\": \"Java classes and objects\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [],\n            \"practice\": \"Sketch a Dog class with a name and explain how creating two objects can give them different names.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"programming\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.inheritance\",\n            \"title\": \"Java inheritance\",\n            \"status\": \"not_yet_demonstrated\",\n            \"prerequisites\": [\n              \"java.classes\"\n            ],\n            \"practice\": \"Sketch Animal and Dog so Dog inherits from Animal. Explain which class is the superclass and how Dog can customize an inherited method.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"intermediate\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.polymorphism\",\n            \"title\": \"Java polymorphism\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\",\n              \"java.inheritance\"\n            ],\n            \"practice\": \"Explain how a variable of type Animal can invoke Dog's implementation of speak.\"\n          }\n        ]\n      },\n      {\n        \"stage\": \"advanced\",\n        \"recommendations\": [\n          {\n            \"topic\": \"java.generics\",\n            \"title\": \"Java generics\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\"\n            ],\n            \"practice\": \"Explain why a List<Integer> is not a List<Number> and suggest a reference type that reads elements as Number.\"\n          },\n          {\n            \"topic\": \"java.generic_methods\",\n            \"title\": \"Java bounded generic methods\",\n            \"status\": \"insufficient_evidence\",\n            \"prerequisites\": [\n              \"java.classes\",\n              \"java.generics\",\n              \"java.inheritance\",\n              \"java.polymorphism\"\n            ],\n            \"practice\": \"Sketch a method that accepts a subtype of Number and explain what the bound lets it do.\"\n          }\n        ]\n      }\n    ],\n    \"projects\": [\n      \"Build a tested command-line Java application.\",\n      \"Explain object-oriented and type-safety choices in a project README.\"\n    ],\n    \"milestones\": [\n      \"Complete a recorded learning assessment for Java classes and objects and review its result.\",\n      \"Complete a recorded learning assessment for Java generics and review its result.\",\n      \"Complete a recorded learning assessment for Java inheritance and review its result.\",\n      \"Complete a recorded learning assessment for Java polymorphism and review its result.\",\n      \"Complete a recorded learning assessment for Java bounded generic methods and review its result.\"\n    ]\n  },\n  \"available_study_hours_per_week\": 5,\n  \"time_guidance\": \"Fit these stages within the recorded 5 weekly hours; duration is not estimated.\",\n  \"technical_scope_note\": \"Curriculum exercises use UniMate's Python and Java knowledge scope. Other role competencies are general project suggestions, not sourced technical claims.\",\n  \"writes_records\": false\n}\n\nRemaining action could not finish: Ollama /api/chat failed (HTTP 400). Check model availability and context size."
+    },
+    {
+      "id": "insufficient_evidence",
+      "prompt": "Analyze my skill gaps for Python developer.",
+      "actual_response": "{\n  \"role\": \"Python Developer\",\n  \"mapping_kind\": \"Curated UniMate competency map; not live employer or hiring-market data.\",\n  \"languages\": [\n    \"python\"\n  ],\n  \"profile_evidence\": {\n    \"preferred_language\": \"java\",\n    \"programming_experience\": \"beginner\",\n    \"career_goals\": [\n      \"Java developer\"\n    ],\n    \"available_study_hours\": 5\n  },\n  \"competencies\": [\n    {\n      \"id\": \"python.values\",\n      \"title\": \"Python values and variables\",\n      \"stage\": \"foundation\",\n      \"prerequisites\": [],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"python.lists\",\n      \"title\": \"Python lists\",\n      \"stage\": \"foundation\",\n      \"prerequisites\": [\n        \"python.values\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"python.functions\",\n      \"title\": \"Python functions\",\n      \"stage\": \"programming\",\n      \"prerequisites\": [\n        \"python.values\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"python.dictionaries\",\n      \"title\": \"Python dictionaries\",\n      \"stage\": \"intermediate\",\n      \"prerequisites\": [\n        \"python.values\",\n        \"python.lists\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"python.iterators\",\n      \"title\": \"Python iterators\",\n      \"stage\": \"advanced\",\n      \"prerequisites\": [\n        \"python.values\",\n        \"python.functions\",\n        \"python.lists\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    },\n    {\n      \"id\": \"python.decorators\",\n      \"title\": \"Python decorators\",\n      \"stage\": \"advanced\",\n      \"prerequisites\": [\n        \"python.values\",\n        \"python.functions\"\n      ],\n      \"state\": \"insufficient_evidence\",\n      \"evidence\": \"No verified skill assessment or completed-topic evidence is recorded.\"\n    }\n  ],\n  \"state_counts\": {\n    \"demonstrated\": 0,\n    \"developing\": 0,\n    \"not_yet_demonstrated\": 0,\n    \"insufficient_evidence\": 6\n  },\n  \"milestones\": [\n    \"Build a tested command-line Python application.\",\n    \"Explain design choices and assessment evidence in a project README.\"\n  ],\n  \"recorded_career_goals\": [],\n  \"analytics_evidence\": {\n    \"assessment_count\": 5,\n    \"topics_with_assessment\": 2\n  },\n  \"interpretation\": \"Missing records are insufficient evidence, not proof that the student lacks a skill.\"\n}\n\nRemaining action could not finish: Ollama /api/chat failed (HTTP 400). Check model availability and context size."
+    },
+    {
+      "id": "unsupported_topic",
+      "prompt": "I want to become a quantum compiler engineer. What technical skills should I learn?",
+      "actual_response": "ERROR: Supported career roles: Python Developer, Java Developer, Backend Developer, Software Engineer, Cloud Or Devops Engineer, Systems Engineer."
+    },
+    {
+      "id": "proposal_approval_duplicate",
+      "expected": {
+        "approval_required": true,
+        "goals": 2,
+        "tasks": 1,
+        "duplicate": true
+      },
+      "actual_response": {
+        "proposal": {
+          "career_milestone": {
+            "title": "Prepare for Java Developer",
+            "category": "career",
+            "target_date": "2026-11-30",
+            "criteria": "Complete the linked Java classes and objects learning milestone."
+          },
+          "learning_goal": {
+            "title": "Develop Java classes and objects for Java career practice",
+            "category": "learning",
+            "target_date": "2026-11-30",
+            "criteria": "Complete a recorded assessment for java.classes and review the result.",
+            "topic": "java.classes"
+          },
+          "practice_task": {
+            "title": "Practice: Java classes and objects",
+            "scheduled_date": "2026-11-30",
+            "due_date": "2026-11-30",
+            "estimated_minutes": 30,
+            "suggested_start": "09:00"
+          },
+          "approval_required": true,
+          "confirmation": "CREATE Develop Java classes and objects for Java career practice ON 2026-11-30",
+          "schedule_check": "Conflict-free available session found.",
+          "writes_records": false
+        },
+        "accepted": {
+          "career_goal": {
+            "id": 1,
+            "title": "Prepare for Java Developer",
+            "category": "career",
+            "cadence": "once",
+            "target_date": "2026-11-30",
+            "criteria": "Complete the linked Java classes and objects learning milestone.",
+            "parent_id": null,
+            "evidence": null,
+            "completed_at": null,
+            "task_ids": [
+              1
+            ]
+          },
+          "learning_goal": {
+            "id": 2,
+            "title": "Develop Java classes and objects for Java career practice",
+            "category": "learning",
+            "cadence": "once",
+            "target_date": "2026-11-30",
+            "criteria": "Complete a recorded assessment for java.classes and review the result.",
+            "parent_id": 1,
+            "evidence": null,
+            "completed_at": null,
+            "task_ids": [
+              1
+            ]
+          },
+          "task": {
+            "id": 1,
+            "title": "Practice: Java classes and objects",
+            "scheduled_date": "2026-11-30",
+            "due_date": "2026-11-30",
+            "status": "pending",
+            "priority": "normal",
+            "estimated_minutes": 30,
+            "actual_minutes": null,
+            "break_after": 0,
+            "recurrence": null,
+            "series_id": null,
+            "occurrence_date": null,
+            "start": "09:00",
+            "end": "09:30",
+            "dependencies": [],
+            "overdue": false
+          },
+          "already_created": false
+        },
+        "duplicate": {
+          "career_goal": {
+            "id": 1,
+            "title": "Prepare for Java Developer",
+            "category": "career",
+            "cadence": "once",
+            "target_date": "2026-11-30",
+            "criteria": "Complete the linked Java classes and objects learning milestone.",
+            "parent_id": null,
+            "evidence": null,
+            "completed_at": null,
+            "task_ids": [
+              1
+            ]
+          },
+          "learning_goal": {
+            "id": 2,
+            "title": "Develop Java classes and objects for Java career practice",
+            "category": "learning",
+            "cadence": "once",
+            "target_date": "2026-11-30",
+            "criteria": "Complete a recorded assessment for java.classes and review the result.",
+            "parent_id": 1,
+            "evidence": null,
+            "completed_at": null,
+            "task_ids": [
+              1
+            ]
+          },
+          "task": {
+            "id": 1,
+            "title": "Practice: Java classes and objects",
+            "scheduled_date": "2026-11-30",
+            "due_date": "2026-11-30",
+            "status": "pending",
+            "priority": "normal",
+            "estimated_minutes": 30,
+            "actual_minutes": null,
+            "break_after": 0,
+            "recurrence": null,
+            "series_id": null,
+            "occurrence_date": null,
+            "start": "09:00",
+            "end": "09:30",
+            "dependencies": [],
+            "overdue": false
+          },
+          "already_created": true
+        }
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "evidence_checks": {
+    "competency_states": {
+      "java.types": "demonstrated",
+      "java.classes": "insufficient_evidence",
+      "java.inheritance": "not_yet_demonstrated",
+      "java.polymorphism": "insufficient_evidence",
+      "java.generics": "insufficient_evidence",
+      "java.generic_methods": "insufficient_evidence"
+    },
+    "roadmap_topic_order": [
+      "java.classes",
+      "java.inheritance",
+      "java.polymorphism",
+      "java.generics",
+      "java.generic_methods"
+    ],
+    "read_only_snapshots_preserved": true
+  },
+  "limitations": [
+    "Curated competency maps are not current hiring-market data.",
+    "Role support is limited to six predefined mappings."
+  ],
+  "verdict": "PASS"
+}
